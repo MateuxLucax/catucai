@@ -1,0 +1,95 @@
+package dev.mateux.catucai.data.exporter
+
+import dev.mateux.catucai.model.Brew
+import dev.mateux.catucai.model.BrewMode
+import dev.mateux.catucai.model.BrewSample
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.json.JSONArray
+import org.json.JSONObject
+import java.net.HttpURLConnection
+import java.net.URL
+
+class HttpStatusException(val code: Int, message: String) : Exception(message)
+
+open class ExporterClient(
+    private val connectTimeoutMs: Int = 15_000,
+    private val readTimeoutMs: Int = 60_000,
+) {
+    open suspend fun upload(serverUrl: String, token: String, brew: Brew, samples: List<BrewSample>) = withContext(Dispatchers.IO) {
+        request("POST", serverUrl, "/api/v1/brews", token, body(brew, samples).toString().toByteArray())
+    }
+
+    suspend fun check(serverUrl: String, token: String) = withContext(Dispatchers.IO) {
+        request("GET", serverUrl, "/healthz", token = null, body = null)
+        request("GET", serverUrl, "/api/v1/brews", token, body = null)
+    }
+
+    private fun request(method: String, serverUrl: String, path: String, token: String?, body: ByteArray?) {
+        val connection = URL(serverUrl.trim().trimEnd('/') + path).openConnection() as HttpURLConnection
+        try {
+            connection.requestMethod = method
+            connection.instanceFollowRedirects = false
+            connection.connectTimeout = connectTimeoutMs
+            connection.readTimeout = readTimeoutMs
+            token?.let { connection.setRequestProperty("Authorization", "Bearer $it") }
+            if (body != null) {
+                connection.doOutput = true
+                connection.setFixedLengthStreamingMode(body.size)
+                connection.setRequestProperty("Content-Type", "application/json")
+                connection.outputStream.use { it.write(body) }
+            }
+            val code = connection.responseCode
+            if (code !in 200..299) {
+                val detail = connection.errorStream?.bufferedReader()?.use { it.readText() }.orEmpty().take(200)
+                throw HttpStatusException(code, "HTTP $code $detail".trim())
+            }
+            connection.inputStream.use { it.skip(Long.MAX_VALUE) }
+        } finally {
+            connection.disconnect()
+        }
+    }
+
+    companion object {
+        fun body(brew: Brew, samples: List<BrewSample>): JSONObject = JSONObject()
+            .put("id", brew.id.lowercase())
+            .put("mode", brew.mode.toContractValue())
+            .put("started_at_ms", brew.startedAt)
+            .put("ended_at_ms", brew.startedAt + brew.durationMs.coerceAtLeast(1))
+            .put("dose_g", brew.doseGrams)
+            .put("yield_g", nonNegative(brew.yieldGrams))
+            .put(
+                "time_to_first_drop_s",
+                when (brew.mode) {
+                    BrewMode.ESPRESSO -> brew.timeToFirstDropMs?.let { it.coerceAtLeast(0) / 1000.0 } ?: JSONObject.NULL
+                    BrewMode.FILTER, BrewMode.FRENCH_PRESS -> JSONObject.NULL
+                },
+            )
+            .put("flow_avg_gps", nonNegative(brew.flowAvgGramsPerSecond))
+            .put("flow_peak_gps", nonNegative(brew.flowPeakGramsPerSecond))
+            .put("interrupted", brew.interrupted)
+            .apply {
+                brew.recipeName?.let { put("recipe_name", it.take(80)) }
+                brew.coffee?.let { put("coffee", it.take(80)) }
+                brew.grind?.let { put("grind", it.take(40)) }
+                brew.waterTempCelsius?.takeIf { it in 1..100 }?.let { put("water_temp_c", it) }
+                brew.rating?.takeIf { it in 1..5 }?.let { put("rating", it) }
+                brew.notes?.let { put("notes", it.take(1000)) }
+            }
+            .put("samples", JSONArray().apply {
+                samples.take(MAX_SAMPLES).forEach {
+                    put(
+                        JSONObject()
+                            .put("t_ms", it.atMs.coerceAtLeast(0))
+                            .put("weight_g", finite(it.weightGrams))
+                            .put("flow_gps", finite(it.flowGramsPerSecond))
+                    )
+                }
+            })
+
+        private const val MAX_SAMPLES = 20_000
+
+        private fun finite(value: Double) = if (value.isFinite()) value else 0.0
+        private fun nonNegative(value: Double) = finite(value).coerceAtLeast(0.0)
+    }
+}

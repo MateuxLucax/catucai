@@ -11,8 +11,8 @@
     <string name="week_stats">%1$s g coffee · %2$s L</string>
     <string name="week_description">Brews per day: %1$s</string>
     <plurals name="week_brews"><item quantity="one">%d brew</item><item quantity="other">%d brews</item></plurals>
-    <string name="app_name" translatable="false">Caparaó</string>
-    <string name="launcher_name" translatable="false">Caparaó</string>
+    <string name="app_name" translatable="false">Catucaí</string>
+    <string name="launcher_name" translatable="false">Catucaí</string>
 
     <string name="tab_home">Home</string>
     <string name="tab_brews">Brews</string>
@@ -78,7 +78,7 @@
     <string name="settings_app">App</string>
     <string name="settings_on">On</string>
     <string name="settings_off">Off</string>
-    <string name="settings_about">Caparaó %1$s</string>
+    <string name="settings_about">Catucaí %1$s</string>
     <string name="section_about">About</string>
     <string name="section_server">Server</string>
     <string name="server_detail_text">Optional. Sends each saved brew to your server.</string>
@@ -98,7 +98,7 @@
     <string name="error_paired_elsewhere">Scale won\'t pair</string>
     <string name="error_connection_lost">Connection lost</string>
     <string name="hint_bluetooth_off">Turn Bluetooth on, then try again.</string>
-    <string name="hint_permission_missing">Allow Nearby devices for Caparaó in the app settings.</string>
+    <string name="hint_permission_missing">Allow Nearby devices for Catucaí in the app settings.</string>
     <string name="hint_not_found">Turn the scale on and bring it closer to the phone. If it still doesn\'t show up, turn it off and on.</string>
     <string name="hint_paired_elsewhere">The Dot pairs with one phone at a time. Hold its button until the light blinks fast, then try again.</string>
     <string name="hint_connection_lost">The scale turned off or is out of range. Reconnecting.</string>
@@ -114,7 +114,7 @@
     <string name="welcome_title">Brew better with your Dot</string>
     <string name="welcome_text">See weight, flow and time live. Create recipes and record your brews.</string>
     <string name="permissions_title">Nearby devices</string>
-    <string name="permissions_text">Lets Caparaó find the scale and read its weight.</string>
+    <string name="permissions_text">Lets Catucaí find the scale and read its weight.</string>
     <string name="allow_bluetooth">Allow Nearby devices</string>
     <string name="connect_scale_title">Connect the scale</string>
     <string name="connect_scale_text">Turn the Dot on and keep it near the phone.</string>

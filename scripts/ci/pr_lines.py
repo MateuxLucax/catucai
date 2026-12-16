@@ -18,7 +18,7 @@ EXCLUDED = (
     re.compile(r"^assets/"),
 )
 LAYERS = ("model", "data", "brew", "sync", "ui")
-APP_LAYER = re.compile(r"^app/src/main/java/dev/mateux/caparao/(" + "|".join(LAYERS) + r")/")
+APP_LAYER = re.compile(r"^app/src/main/java/dev/mateux/catucai/(" + "|".join(LAYERS) + r")/")
 WATCH = re.compile(r"^(wear|wearlink)/src/main/")
 
 

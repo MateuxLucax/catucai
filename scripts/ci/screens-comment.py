@@ -9,7 +9,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-MARKER = "<!-- caparao-screens -->"
+MARKER = "<!-- catucai-screens -->"
 NAME = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 KINDS = ("changed", "added", "unchanged")
 

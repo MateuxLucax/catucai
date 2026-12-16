@@ -7,7 +7,7 @@
         errorLine1="        ServiceCompat.startForeground(this, NOTIFICATION_ID, builder.build(), ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)"
         errorLine2="                                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/wear/BrewOngoingService.kt"
+            file="src/main/java/dev/mateux/catucai/wear/BrewOngoingService.kt"
             line="62"
             column="79"/>
     </issue>
@@ -18,7 +18,7 @@
         errorLine1="            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 0)"
         errorLine2="                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/wear/WatchActivity.kt"
+            file="src/main/java/dev/mateux/catucai/wear/WatchActivity.kt"
             line="47"
             column="40"/>
     </issue>
@@ -29,7 +29,7 @@
         errorLine1="fun WatchScreen("
         errorLine2="    ~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/wear/WatchScreen.kt"
+            file="src/main/java/dev/mateux/catucai/wear/WatchScreen.kt"
             line="51"
             column="5"/>
     </issue>
@@ -40,7 +40,7 @@
         errorLine1="@Composable"
         errorLine2="~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/wear/WatchScreen.kt"
+            file="src/main/java/dev/mateux/catucai/wear/WatchScreen.kt"
             line="187"
             column="1"/>
     </issue>
@@ -51,7 +51,7 @@
         errorLine1="@Composable"
         errorLine2="~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/wear/WatchScreen.kt"
+            file="src/main/java/dev/mateux/catucai/wear/WatchScreen.kt"
             line="206"
             column="1"/>
     </issue>
@@ -62,7 +62,7 @@
         errorLine1="@Composable"
         errorLine2="~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/wear/WatchScreen.kt"
+            file="src/main/java/dev/mateux/catucai/wear/WatchScreen.kt"
             line="216"
             column="1"/>
     </issue>

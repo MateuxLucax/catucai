@@ -1,4 +1,4 @@
-{"format":"caparao-diagnostic-jsonl","format_version":1,"app":"Caparaó","started_at":"2026-11-06T17:38:29.475Z"}
+{"format":"catucai-diagnostic-jsonl","format_version":1,"app":"Catucaí","started_at":"2026-11-06T17:38:29.475Z"}
 {"t_ms":445535,"seq":3867,"dir":"event","hex":"","note":"brew_armed"}
 {"t_ms":445535,"seq":3868,"dir":"event","hex":"","note":"brew_filter_taring"}
 {"t_ms":445538,"seq":3869,"dir":"tx","hex":"A5 5A 03 0D 00 00 64 D1","note":"command"}

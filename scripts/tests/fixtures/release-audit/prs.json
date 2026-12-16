@@ -102,7 +102,7 @@
     ],
     "files": [
       {
-        "path": "app/src/main/java/dev/mateux/caparao/ui/home/HomeScreen.kt",
+        "path": "app/src/main/java/dev/mateux/catucai/ui/home/HomeScreen.kt",
         "changeType": "MODIFIED",
         "additions": 1,
         "deletions": 0
@@ -140,7 +140,7 @@
     ],
     "files": [
       {
-        "path": "app/src/main/java/dev/mateux/caparao/ui/brew/BrewScreen.kt",
+        "path": "app/src/main/java/dev/mateux/catucai/ui/brew/BrewScreen.kt",
         "changeType": "MODIFIED",
         "additions": 1,
         "deletions": 0
@@ -159,7 +159,7 @@
     ],
     "files": [
       {
-        "path": "app/src/test/java/dev/mateux/caparao/ui/screens/HomeScreenTests.kt",
+        "path": "app/src/test/java/dev/mateux/catucai/ui/screens/HomeScreenTests.kt",
         "changeType": "MODIFIED",
         "additions": 1,
         "deletions": 0
@@ -178,13 +178,13 @@
     ],
     "files": [
       {
-        "path": "app/schemas/dev.mateux.caparao.data.local.BrewDatabase/10.json",
+        "path": "app/schemas/dev.mateux.catucai.data.local.BrewDatabase/10.json",
         "changeType": "ADDED",
         "additions": 1,
         "deletions": 0
       },
       {
-        "path": "app/src/main/java/dev/mateux/caparao/data/local/BrewDatabase.kt",
+        "path": "app/src/main/java/dev/mateux/catucai/data/local/BrewDatabase.kt",
         "changeType": "MODIFIED",
         "additions": 1,
         "deletions": 0
@@ -203,13 +203,13 @@
     ],
     "files": [
       {
-        "path": "app/schemas/dev.mateux.caparao.data.local.BrewDatabase/10.json",
+        "path": "app/schemas/dev.mateux.catucai.data.local.BrewDatabase/10.json",
         "changeType": "ADDED",
         "additions": 1,
         "deletions": 0
       },
       {
-        "path": "app/src/test/java/dev/mateux/caparao/data/local/MigrationsTest.kt",
+        "path": "app/src/test/java/dev/mateux/catucai/data/local/MigrationsTest.kt",
         "changeType": "MODIFIED",
         "additions": 1,
         "deletions": 0

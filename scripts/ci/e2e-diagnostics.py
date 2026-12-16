@@ -618,9 +618,9 @@ def run_child(args: argparse.Namespace) -> int:
 def _managed_output_target(log_dir: Path, root_dir: Path) -> Path:
     root = root_dir.resolve()
     parent = log_dir.parent.resolve()
-    if root == Path(root.anchor) or parent != root or log_dir.name != "caparao-e2e-logs":
+    if root == Path(root.anchor) or parent != root or log_dir.name != "catucai-e2e-logs":
         raise ValueError("output path is not the managed E2E artifact directory")
-    return root / "caparao-e2e-logs"
+    return root / "catucai-e2e-logs"
 
 
 def _quarantine_managed_output(log_dir: Path, raw_dir: Path) -> Optional[Path]:
@@ -808,7 +808,7 @@ def collect(args: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Bound and sanitize Caparaó E2E diagnostics.")
+    parser = argparse.ArgumentParser(description="Bound and sanitize Catucaí E2E diagnostics.")
     subparsers = parser.add_subparsers(dest="action", required=True)
     collect_parser = subparsers.add_parser("collect", help="collect and sanitize E2E diagnostics")
     collect_parser.add_argument("--log-dir", required=True, help="directory receiving safe logs")
@@ -823,7 +823,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     collect_parser.add_argument(
         "--managed-output-root",
-        help="runner temp root; with --raw-dir only its caparao-e2e-logs child can be replaced",
+        help="runner temp root; with --raw-dir only its catucai-e2e-logs child can be replaced",
     )
     collect_parser.add_argument("--adb", required=True, help="path to adb")
     collect_parser.add_argument("--serial", default="", help="device serial to use for logcat")

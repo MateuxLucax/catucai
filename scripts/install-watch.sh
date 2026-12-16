@@ -3,7 +3,7 @@ set -euo pipefail
 
 usage() {
   cat <<'HELP'
-Install or update the Caparaó Wear OS app from the latest GitHub release.
+Install or update the Catucaí Wear OS app from the latest GitHub release.
 
 Usage: scripts/install-watch.sh <watch-ip:connection-port>
        scripts/install-watch.sh <watch-ip> <connection-port>
@@ -36,15 +36,15 @@ fi
 [[ -x "$adb" ]] || { command -v "$adb" >/dev/null 2>&1 || fail "adb is not executable: $adb"; }
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-release=$(gh release view --repo MateuxLucax/caparao --json tagName,assets) || fail 'could not read latest published release'
+release=$(gh release view --repo MateuxLucax/catucai --json tagName,assets) || fail 'could not read latest published release'
 tag=$(python3 -c 'import json,sys; print(json.load(sys.stdin).get("tagName", ""))' <<<"$release")
 [[ -n "$tag" ]] || fail 'latest release has no tag'
 version=${tag#v}
-asset="caparao-wear-$version.apk"
+asset="catucai-wear-$version.apk"
 count=$(python3 -c 'import json,sys; a=json.load(sys.stdin).get("assets", []); print(sum(x.get("name")==sys.argv[1] for x in a))' "$asset" <<<"$release")
 [[ "$count" == 1 ]] || fail "expected exactly one $asset asset in latest release $tag"
 apk="$tmp/$asset"
-gh release download "$tag" --repo MateuxLucax/caparao --pattern "$asset" --dir "$tmp" || fail "failed downloading $asset"
+gh release download "$tag" --repo MateuxLucax/catucai --pattern "$asset" --dir "$tmp" || fail "failed downloading $asset"
 [[ -s "$apk" ]] || fail "download did not produce $asset"
 
 connect_output=$("$adb" connect "$endpoint" 2>&1) || fail "adb connect failed for $endpoint: $connect_output"

@@ -18,8 +18,8 @@ from typing import Callable
 ROOT = Path(__file__).resolve().parents[2]
 SCENARIO_DIR = ROOT / "app/src/test/resources/scenarios"
 DEFAULT_OUTPUT = ROOT / "captures/scripted-scale"
-PACKAGE = "dev.mateux.caparao.debug"
-ACTIVITY = f"{PACKAGE}/dev.mateux.caparao.ui.MainActivity"
+PACKAGE = "dev.mateux.catucai.debug"
+ACTIVITY = f"{PACKAGE}/dev.mateux.catucai.ui.MainActivity"
 API_PORT = 8765
 ADB = os.environ.get("ADB", str(Path.home() / "Library/Android/sdk/platform-tools/adb"))
 
@@ -204,7 +204,7 @@ def capture(path: Path, output_dir: Path, adb: str = ADB, serial: str | None = N
         while True:
             root = hierarchy()
             visible = {node.get("text", "") for node in root.iter("node")}
-            if "Home" in visible and "Caparaó" in visible:
+            if "Home" in visible and "Catucaí" in visible:
                 break
             if time.monotonic() >= ready_deadline:
                 raise RuntimeError("app did not reach its Home screen")

@@ -7,9 +7,9 @@
         android:shortcutShortLabel="@string/mode_espresso"
         android:shortcutLongLabel="@string/mode_espresso">
         <intent
-            android:action="dev.mateux.caparao.shortcut.ESPRESSO"
-            android:targetPackage="dev.mateux.caparao"
-            android:targetClass="dev.mateux.caparao.ui.MainActivity" />
+            android:action="dev.mateux.catucai.shortcut.ESPRESSO"
+            android:targetPackage="dev.mateux.catucai"
+            android:targetClass="dev.mateux.catucai.ui.MainActivity" />
     </shortcut>
     <shortcut
         android:shortcutId="filter"
@@ -18,9 +18,9 @@
         android:shortcutShortLabel="@string/mode_filter"
         android:shortcutLongLabel="@string/mode_filter">
         <intent
-            android:action="dev.mateux.caparao.shortcut.FILTER"
-            android:targetPackage="dev.mateux.caparao"
-            android:targetClass="dev.mateux.caparao.ui.MainActivity" />
+            android:action="dev.mateux.catucai.shortcut.FILTER"
+            android:targetPackage="dev.mateux.catucai"
+            android:targetClass="dev.mateux.catucai.ui.MainActivity" />
     </shortcut>
     <shortcut
         android:shortcutId="french-press"
@@ -29,9 +29,9 @@
         android:shortcutShortLabel="@string/mode_french_press"
         android:shortcutLongLabel="@string/mode_french_press">
         <intent
-            android:action="dev.mateux.caparao.shortcut.FRENCH_PRESS"
-            android:targetPackage="dev.mateux.caparao"
-            android:targetClass="dev.mateux.caparao.ui.MainActivity" />
+            android:action="dev.mateux.catucai.shortcut.FRENCH_PRESS"
+            android:targetPackage="dev.mateux.catucai"
+            android:targetClass="dev.mateux.catucai.ui.MainActivity" />
     </shortcut>
     <shortcut
         android:shortcutId="brews"
@@ -40,8 +40,8 @@
         android:shortcutShortLabel="@string/tab_brews"
         android:shortcutLongLabel="@string/tab_brews">
         <intent
-            android:action="dev.mateux.caparao.shortcut.BREWS"
-            android:targetPackage="dev.mateux.caparao"
-            android:targetClass="dev.mateux.caparao.ui.MainActivity" />
+            android:action="dev.mateux.catucai.shortcut.BREWS"
+            android:targetPackage="dev.mateux.catucai"
+            android:targetClass="dev.mateux.catucai.ui.MainActivity" />
     </shortcut>
 </shortcuts>

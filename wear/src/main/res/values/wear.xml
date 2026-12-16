@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string-array name="android_wear_capabilities" translatable="false">
-        <item>caparao_watch</item>
+        <item>catucai_watch</item>
     </string-array>
 </resources>

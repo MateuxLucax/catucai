@@ -18,7 +18,7 @@ class InstallWatchTests(unittest.TestCase):
 import json, os, pathlib, sys
 args=sys.argv[1:]
 if args[:2] == ["release", "view"]:
- print(json.dumps({"tagName":"v0.3.57", "assets":[{"name":os.environ.get("ASSET", "caparao-wear-0.3.57.apk") }]})); sys.exit(0)
+ print(json.dumps({"tagName":"v0.3.57", "assets":[{"name":os.environ.get("ASSET", "catucai-wear-0.3.57.apk") }]})); sys.exit(0)
 if args[:2] == ["release", "download"]:
  pathlib.Path(args[args.index("--dir")+1], args[args.index("--pattern")+1]).write_text("apk"); sys.exit(int(os.environ.get("DOWNLOAD_FAIL", "0")))
 sys.exit(3)
@@ -48,7 +48,7 @@ esac
         self.assertEqual(calls[0], "connect 192.0.2.4:5555")
         self.assertEqual(calls[1], "-s 192.0.2.4:5555 get-state")
         self.assertIn("-s 192.0.2.4:5555 install -r", calls[2])
-        self.assertIn("caparao-wear-0.3.57.apk", calls[2])
+        self.assertIn("catucai-wear-0.3.57.apk", calls[2])
 
     def test_unusable_target_and_install_failure(self):
         self.assertNotEqual(self.run_script("192.0.2.4:5555", STATE="unauthorized").returncode, 0)
@@ -56,7 +56,7 @@ esac
 
     def test_bad_args_and_missing_asset(self):
         self.assertEqual(self.run_script("noport").returncode, 2)
-        self.assertNotEqual(self.run_script("192.0.2.4:5555", ASSET="caparao-0.3.57.apk").returncode, 0)
+        self.assertNotEqual(self.run_script("192.0.2.4:5555", ASSET="catucai-0.3.57.apk").returncode, 0)
 
 
 if __name__ == "__main__":

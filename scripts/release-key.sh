@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-service="${CAPARAO_SIGNING_SERVICE:-caparao-signing}"
+service="${CATUCAI_SIGNING_SERVICE:-caparao-signing}"
 alias=release
 upload=false
 if [ "${1:-}" = "--upload" ]; then upload=true; shift; fi
@@ -26,10 +26,10 @@ if [ "$upload" = false ]; then
   SIGNING_PASSWORD="$(openssl rand -hex 32)"
   export SIGNING_PASSWORD
   keytool -genkeypair -keystore "$keystore" -storetype PKCS12 -alias "$alias" \
-    -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Caparao" \
+    -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Catucai" \
     -storepass:env SIGNING_PASSWORD -keypass:env SIGNING_PASSWORD >/dev/null 2>&1
   chmod 600 "$keystore"
-  security add-generic-password -s "$service" -a "$alias" -l "Caparaó release key ($keystore)" -w "$SIGNING_PASSWORD"
+  security add-generic-password -s "$service" -a "$alias" -l "Catucaí release key ($keystore)" -w "$SIGNING_PASSWORD"
   echo "Created $keystore; its password is in the Keychain item \"$service\"."
 else
   [ -f "$keystore" ] || { echo "error: no keystore at $keystore" >&2; exit 1; }

@@ -1,0 +1,138 @@
+package dev.mateux.catucai.ui.screens
+
+import org.junit.experimental.categories.Category
+import dev.mateux.catucai.RobolectricTest
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isSelectable
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import dev.mateux.catucai.R
+import dev.mateux.catucai.data.local.BagRecipeAdjustmentRepository
+import dev.mateux.catucai.data.local.BuiltInRecipes
+import dev.mateux.catucai.model.BagRecipeAdjustment
+import dev.mateux.catucai.ui.format.Format
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+@Category(RobolectricTest::class)
+
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@OptIn(ExperimentalTestApi::class)
+abstract class BrewAdjustmentScreenTests(lang: String, theme: String) : ScreenTestSupport(lang, theme) {
+    private val adjustments = BagRecipeAdjustmentRepository(db.bagRecipeAdjustments())
+
+    private fun weighOf(grams: Double) = context.getString(R.string.weigh_of, Format.grams(grams, locale))
+
+    private fun espressoCoffeeStep(): SessionScale {
+        seedCoffeeBags()
+        runBlocking {
+            recipes.get(BuiltInRecipes.ESPRESSO_ID)?.let { recipes.save(it.copy(grind = 10)) }
+            adjustments.save(BagRecipeAdjustment("bag-1", BuiltInRecipes.ESPRESSO_ID, grind = 9, waterTempCelsius = 91, doseGrams = 18.0), 1)
+        }
+        val scale = open("synthetic-espresso", 0)
+        click(R.string.mode_espresso)
+        compose.waitUntilAtLeastOneExists(hasText("Espresso Oster") and isSelectable(), 5_000)
+        click(R.string.next)
+        waitFor(R.string.coffee_step_title)
+        compose.waitUntilAtLeastOneExists(hasTestTag("coffee-adjustment"), 5_000)
+        return scale
+    }
+
+    private fun toBeans() {
+        compose.onNodeWithTag("coffee-step-next").performClick()
+        compose.waitUntilAtLeastOneExists(hasTestTag("weigh-step-next"), 5_000)
+    }
+
+    @Test
+    fun anAdjustedBagBrewsWithItsValues() {
+        val scale = espressoCoffeeStep()
+        compose.onNodeWithText(context.getString(R.string.coffee_adjusted_for, "Espresso Oster"), useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("coffee-adjustment").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.adjustment_recipe_value, "10"), useUnmergedTree = true).assertExists()
+        toBeans()
+        compose.onNodeWithText(weighOf(18.0)).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.weigh_dose_for, "Caparaó natural")).assertIsDisplayed()
+        compose.onNodeWithTag("weigh-step-next").performClick()
+        waitFor(R.string.prepare_ready)
+        compose.onNodeWithTag("prep-dose").assertTextContains(context.getString(R.string.brew_strip_grind, "9"), substring = true)
+        compose.onNodeWithTag("prep-dose").assertTextContains("91 ${text(R.string.unit_celsius)}", substring = true)
+        click(R.string.prepare_ready)
+        play(scale, 21_000)
+        playUntilShown(scale, R.string.brew_saved, 60_000)
+        compose.waitUntil(5_000) { runBlocking { brews.latest() != null } }
+        val saved = runBlocking { brews.latest() }!!
+        assertEquals("9", saved.grind)
+        assertEquals(91, saved.waterTempCelsius)
+        assertEquals(18.0, saved.doseGrams, 0.0)
+        assertEquals("bag-1", saved.bagId)
+    }
+
+    @Test
+    fun useTheRecipeBrewsThisOnceAsTheRecipeSays() {
+        espressoCoffeeStep()
+        compose.onNodeWithText(text(R.string.adjustment_use_recipe)).performScrollTo().performClick()
+        waitFor(R.string.adjustment_following_recipe)
+        compose.onNodeWithText(text(R.string.adjustment_use_adjustment)).assertExists()
+        toBeans()
+        compose.onNodeWithText(weighOf(19.0)).assertIsDisplayed()
+        compose.onNodeWithTag("weigh-dose-source").assertDoesNotExist()
+        compose.onNodeWithTag("weigh-step-next").performClick()
+        waitFor(R.string.prepare_ready)
+        compose.onNodeWithTag("prep-dose").assertTextContains(Format.grams(19.0, locale), substring = true)
+        assertEquals(9, runBlocking { adjustments.get("bag-1", BuiltInRecipes.ESPRESSO_ID) }?.grind)
+    }
+
+    @Test
+    fun aBagWithoutAnAdjustmentAndNoBagFollowTheRecipe() {
+        espressoCoffeeStep()
+        compose.onNodeWithText("Mantiqueira").performScrollTo().performClick()
+        compose.waitUntil(5_000) { compose.onAllNodes(hasTestTag("coffee-adjustment")).fetchSemanticsNodes().isEmpty() }
+        toBeans()
+        compose.onNodeWithText(weighOf(19.0)).assertIsDisplayed()
+        compose.onNodeWithTag("weigh-dose-source").assertDoesNotExist()
+        tapBack()
+        waitFor(R.string.coffee_step_title)
+        compose.onNodeWithText("Caparaó natural").performClick()
+        compose.waitUntilAtLeastOneExists(hasTestTag("coffee-adjustment"), 5_000)
+        compose.onNodeWithText(text(R.string.no_bag)).performScrollTo().performClick()
+        compose.waitUntil(5_000) { compose.onAllNodes(hasTestTag("coffee-adjustment")).fetchSemanticsNodes().isEmpty() }
+        toBeans()
+        compose.onNodeWithText(weighOf(19.0)).assertIsDisplayed()
+    }
+
+    @Test
+    fun filterWeighsTheAdjustedDose() {
+        seedCoffeeBags()
+        runBlocking { adjustments.save(BagRecipeAdjustment("bag-1", BuiltInRecipes.MELITTA_ID, grind = 23, doseGrams = 21.0), 1) }
+        open("synthetic-filter-lift", 0)
+        click(R.string.mode_filter)
+        compose.waitUntilAtLeastOneExists(hasText("Melitta 102"), 5_000)
+        compose.onNodeWithText("Melitta 102").performScrollTo().performClick()
+        waitFor(R.string.milestone_coffee)
+        click(R.string.next)
+        waitFor(R.string.coffee_step_title)
+        compose.waitUntilAtLeastOneExists(hasTestTag("coffee-adjustment"), 5_000)
+        compose.onNodeWithTag("coffee-adjustment").performScrollTo().assertIsDisplayed()
+        toBeans()
+        compose.onNodeWithText(weighOf(21.0)).assertIsDisplayed()
+        compose.onNodeWithTag("weigh-dose-source").assertIsDisplayed()
+        compose.onNodeWithTag("weigh-step-next").performClick()
+        waitFor(R.string.prepare_ready)
+        compose.onNodeWithTag("prep-dose").assertTextContains(context.getString(R.string.brew_strip_grind, "23"), substring = true)
+    }
+}
+
+@Config(qualifiers = "en-w411dp-h891dp-notnight-xxhdpi")
+class BrewAdjustmentEnLightTest : BrewAdjustmentScreenTests("en", "light")

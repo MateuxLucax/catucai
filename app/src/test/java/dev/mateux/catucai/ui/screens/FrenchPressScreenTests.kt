@@ -1,0 +1,292 @@
+package dev.mateux.catucai.ui.screens
+import org.junit.experimental.categories.Category
+import dev.mateux.catucai.RobolectricTest
+import dev.mateux.catucai.ui.theme.Palette
+import dev.mateux.catucai.ui.theme.colorScheme
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.isSelectable
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.performClick
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import dev.mateux.catucai.R
+import dev.mateux.catucai.model.Brew
+import dev.mateux.catucai.model.BrewMode
+import dev.mateux.catucai.model.Recipe
+import dev.mateux.catucai.model.RecipeStep
+import dev.mateux.catucai.model.StepKind
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.hasClickAction
+import dev.mateux.catucai.brew.StepState
+import dev.mateux.catucai.model.BrewPhase
+import dev.mateux.catucai.ui.components.BrewTarget
+import dev.mateux.catucai.ui.components.BrewTiles
+import dev.mateux.catucai.ui.brew.BrewStep
+import dev.mateux.catucai.ui.brew.BrewUiState
+import dev.mateux.catucai.ui.brew.GuidedStep
+import dev.mateux.catucai.ui.format.Format
+import dev.mateux.catucai.ui.theme.AppTheme
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+@OptIn(ExperimentalTestApi::class)
+@Category(RobolectricTest::class)
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+abstract class ScreenFrenchPressTests(lang: String, theme: String) : ScreenTestSupport(lang, theme) {
+    @Test
+    fun pressStagesFollowTheSteepAndTheDeadline() = pressStages()
+
+    @Test
+    fun guideCountdownCoversWaitSwirlAndSteep() {
+        val cases = listOf(
+            Triple(BrewMode.FILTER, RecipeStep(StepKind.WAIT, null, 0), R.string.guide_wait),
+            Triple(BrewMode.FILTER, RecipeStep(StepKind.SWIRL, null, 0), R.string.guide_swirl),
+            Triple(BrewMode.FRENCH_PRESS, RecipeStep(StepKind.PRESS, null, 240_000), R.string.guide_steep_text),
+        )
+        fun stateFor(index: Int): BrewUiState {
+            val (mode, step) = cases[index]
+            val recipe = Recipe(
+                id = "screen-test-countdown-$index", name = "Countdown test", mode = mode,
+                method = if (mode == BrewMode.FRENCH_PRESS) "French press" else "V60", doseGrams = 15.0, targetRatio = 16.0,
+                steps = listOf(step), createdAt = 0, updatedAt = 0,
+            )
+            return BrewUiState(
+                mode = mode,
+                step = BrewStep.LIVE,
+                recipe = recipe,
+                guide = StepState(index = 0, progress = 0.5f, dueInMs = 10_000, pace = null, paceMs = null, overshootGrams = null),
+            )
+        }
+        var state by mutableStateOf(stateFor(0))
+        compose.setContent { AppTheme { GuidedStep(state) {} } }
+        cases.forEachIndexed { index, (_, _, label) ->
+            if (index > 0) {
+                state = stateFor(index)
+                compose.waitForIdle()
+            }
+            compose.onAllNodesWithText(text(label), substring = true).onFirst().assertIsDisplayed()
+            compose.onNodeWithTag(if (cases[index].first == BrewMode.FRENCH_PRESS) "steep-progress" else "countdown-ring").assertIsDisplayed()
+        }
+    }
+
+    @Test
+    fun frenchPressSteepShowsOneClock() {
+        val recipe = Recipe(
+            id = "screen-test-steep-one-clock", name = "Steep one clock", mode = BrewMode.FRENCH_PRESS, method = "French press",
+            doseGrams = 20.0, targetRatio = 15.0,
+            steps = listOf(RecipeStep(StepKind.BLOOM, 300.0, 0), RecipeStep(StepKind.PRESS, null, 240_000)),
+            createdAt = 0, updatedAt = 0,
+        )
+        compose.setContent {
+            AppTheme {
+                GuidedStep(
+                    BrewUiState(
+                        mode = BrewMode.FRENCH_PRESS, step = BrewStep.LIVE, phase = BrewPhase.BREWING, connected = true,
+                        weightGrams = 300.0, elapsedMs = 137_000, recipe = recipe,
+                        guide = StepState(index = 1, progress = 0.5f, dueInMs = 103_000, pace = null, paceMs = null, overshootGrams = null),
+                    )
+                ) {}
+            }
+        }
+        compose.onNodeWithTag("steep-clock").assertIsDisplayed()
+        compose.onNodeWithTag("steep-progress").assertIsDisplayed()
+        compose.onAllNodesWithTag("countdown-ring").assertCountEquals(0)
+        compose.onNodeWithText(Format.timer(240)).assertIsDisplayed()
+        compose.onAllNodesWithText(Format.grams(300.0, locale), substring = true).assertCountEquals(0)
+        compose.onNodeWithText(Format.timer(103)).assertIsDisplayed()
+        compose.onAllNodesWithText(Format.timer(137)).assertCountEquals(0)
+    }
+
+    @Test
+    fun guideStirShowsTheRingAndTheSpoonHint() {
+        val recipe = Recipe(
+            id = "screen-test-stir", name = "Stir test", mode = BrewMode.FRENCH_PRESS, method = "French press",
+            doseGrams = 20.0, targetRatio = 15.0,
+            steps = listOf(
+                RecipeStep(StepKind.BLOOM, 62.0, 0),
+                RecipeStep(StepKind.STIR, null, 5_000),
+                RecipeStep(StepKind.PRESS, null, 240_000),
+            ),
+            createdAt = 0, updatedAt = 0,
+        )
+        compose.setContent {
+            AppTheme {
+                GuidedStep(
+                    BrewUiState(
+                        mode = BrewMode.FRENCH_PRESS, step = BrewStep.LIVE, phase = BrewPhase.BREWING, connected = true,
+                        weightGrams = 62.0, elapsedMs = 8_000, recipe = recipe,
+                        guide = StepState(index = 1, progress = 0.5f, dueInMs = 15_000, pace = null, paceMs = null, overshootGrams = null),
+                    )
+                ) {}
+            }
+        }
+        compose.onNodeWithTag("countdown-ring").assertIsDisplayed()
+        compose.onAllNodesWithText(text(R.string.guide_stir)).onFirst().assertIsDisplayed()
+        compose.onNodeWithText(text(R.string.guide_stir_text)).assertIsDisplayed()
+        compose.onNodeWithText(Format.timer(15)).assertIsDisplayed()
+    }
+
+    @Test
+    fun frenchPressFlowShowsOnlyWhilePouring() {
+        val recipe = Recipe(
+            id = "press-flow", name = "Press flow", mode = BrewMode.FRENCH_PRESS, method = "French press", doseGrams = 20.0, targetRatio = 15.0,
+            steps = listOf(
+                RecipeStep(StepKind.BLOOM, 100.0, 0),
+                RecipeStep(StepKind.WAIT, null, 0),
+                RecipeStep(StepKind.POUR, 300.0, 60_000),
+                RecipeStep(StepKind.PRESS, null, 240_000),
+            ),
+            createdAt = 0, updatedAt = 0,
+        )
+        fun state(index: Int) = BrewUiState(
+            mode = BrewMode.FRENCH_PRESS,
+            step = BrewStep.LIVE,
+            flowGramsPerSecond = 3.0,
+            recipe = recipe,
+            guide = StepState(index = index, progress = 0.5f, dueInMs = 10_000, pace = null, paceMs = null, overshootGrams = null),
+        )
+        var current by mutableStateOf(state(0))
+        compose.setContent { AppTheme { GuidedStep(current) {} } }
+        listOf(0 to true, 1 to false, 2 to true, 3 to false).forEach { (index, shown) ->
+            current = state(index)
+            compose.waitForIdle()
+            compose.onAllNodesWithText(context.getString(R.string.flow_value, Format.flow(3.0, locale)), substring = true).assertCountEquals(if (shown) 1 else 0)
+        }
+    }
+
+    @Test
+    fun frenchPressSummaryHidesTheAverageFlow() {
+        fun brew(mode: BrewMode) = Brew("avg-flow-${mode.name}", mode, 0L, 240_000L, 20.0, 300.0, null, 1.25, 0.0, false)
+        var current by mutableStateOf(brew(BrewMode.FRENCH_PRESS))
+        compose.setContent { AppTheme { BrewTiles(current, BrewTarget()) } }
+        compose.onNodeWithText(text(R.string.label_time)).assertIsDisplayed()
+        compose.onAllNodesWithText(text(R.string.label_flow_avg)).assertCountEquals(0)
+
+        current = brew(BrewMode.FILTER)
+        compose.waitForIdle()
+        compose.onNodeWithText(text(R.string.label_flow_avg)).assertIsDisplayed()
+    }
+
+    @Test
+    fun frenchPressGuide() {
+        val scale = open("synthetic-french-press", 0)
+        compose.onNodeWithContentDescription(text(R.string.mode_french_press)).performClick()
+        compose.waitUntilAtLeastOneExists(hasText("French press") and isSelectable(), 5_000)
+        assertMilestone(R.string.milestone_recipe)
+        click(R.string.next)
+        compose.waitUntilAtLeastOneExists(hasTestTag("weigh-step-next"), 5_000)
+        assertMilestone(R.string.milestone_beans)
+        compose.onNodeWithTag("weigh-step-next").performClick()
+
+        waitForPreparation()
+        assertMilestone(R.string.milestone_prepare_press)
+        val beanWeighTares = scale.tareCommands
+        listOf("rdt", "grind", "grounds", "press-scale").forEachIndexed { index, tag ->
+            compose.waitUntilAtLeastOneExists(hasTestTag("prep-step-$tag"), 5_000)
+            if (index < 3) compose.onNodeWithTag("prep-next").performClick()
+            compose.waitForIdle()
+        }
+        compose.onNodeWithTag("prep-ready").assertIsDisplayed().assertIsEnabled()
+        play(scale, 0)
+        compose.waitForIdle()
+        compose.onNodeWithTag("prep-step-press-scale").assertIsDisplayed()
+        assertEquals("only Ready starts the tare", beanWeighTares, scale.tareCommands)
+        click(R.string.prepare_ready)
+        assertTrue("Ready starts the tare", scale.tareCommands > beanWeighTares)
+
+        play(scale, 80_000)
+        compose.waitForIdle()
+        assertMilestone(R.string.milestone_brew)
+        compose.onAllNodes(hasText(context.getString(R.string.step_of_named, 1, 4, "").substringBefore("1"), substring = true)).assertCountEquals(0)
+        play(scale, 241_100)
+        waitFor(R.string.guide_remove_press)
+        compose.waitForIdle()
+        assertMilestone(R.string.milestone_serve)
+        play(scale, 255_000)
+        waitFor(R.string.guide_press_serve)
+        compose.waitForIdle()
+        assertMilestone(R.string.milestone_serve)
+        compose.onNode(hasText(text(R.string.done)) and hasClickAction()).performClick()
+        waitFor(R.string.brew_saved)
+        assertMilestone(R.string.milestone_done)
+    }
+
+    @Test
+    fun frenchPressFreeBrewSteepsOnReachingTheTargetWater() {
+        val scale = openFreePress(waterMl = "90")
+        play(scale, 5_000)
+        waitFor(R.string.guide_steep_text)
+        compose.onAllNodesWithText(text(R.string.brewing_press)).assertCountEquals(0)
+    }
+
+    @Test
+    fun frenchPressFreeBrewDeadlineDuringThePourGoesStraightToTheAlert() {
+        val scale = openFreePress(steep = "0:10")
+        play(scale, 8_000)
+        waitFor(R.string.brewing_press)
+        play(scale, 61_000)
+        waitFor(R.string.guide_remove_press)
+        compose.onAllNodesWithText(text(R.string.guide_steep_text)).assertCountEquals(0)
+        compose.onNode(hasText(text(R.string.done)) and hasClickAction()).assertIsDisplayed()
+    }
+
+    @Test
+    fun frenchPressDoneAsksBeforeTheDeadline() {
+        val scale = frenchPressSteep()
+        play(scale, 80_000)
+        compose.waitForIdle()
+        compose.onNode(hasText(text(R.string.done)) and hasClickAction()).performClick()
+        waitFor(R.string.finish_brew_title)
+        compose.onNodeWithText(text(R.string.keep_brewing)).assertIsDisplayed()
+    }
+
+    @Test
+    fun frenchPressDoneEndsDirectlyAfterTheDeadline() {
+        val scale = frenchPressSteep()
+        play(scale, 241_100)
+        waitFor(R.string.guide_remove_press)
+        compose.onNode(hasText(text(R.string.done)) and hasClickAction()).performClick()
+        compose.waitForIdle()
+        compose.onAllNodesWithText(text(R.string.finish_brew_title)).assertCountEquals(0)
+        compose.onAllNodesWithText(text(R.string.guide_remove_press)).assertCountEquals(0)
+    }
+
+    @Test
+    fun frenchPressRemovalCandidatePastTheDeadlineShowsNoDeadlineState() {
+        val scale = frenchPressSteep("synthetic-french-press-early-lift")
+        play(scale, 241_500)
+        compose.waitForIdle()
+
+        compose.onAllNodesWithText(text(R.string.guide_remove_press)).assertCountEquals(0)
+        compose.onAllNodesWithText(text(R.string.guide_time_up)).assertCountEquals(0)
+        val bitmap = compose.onNodeWithTag("brew-screen").captureFreshImage().asAndroidBitmap()
+        val deadlineColors = listOf(colorScheme(Palette.BRAND, dark = false).errorContainer, colorScheme(Palette.BRAND, dark = true).errorContainer).map { it.toArgb() }
+        assertTrue(
+            "the deadline error color is off while the press is being confirmed",
+            (0 until bitmap.height).none { y -> (0 until bitmap.width).any { x -> bitmap.getPixel(x, y) in deadlineColors } },
+        )
+        compose.waitUntilAtLeastOneExists(hasText(text(R.string.guide_press_serve)), 5_000)
+    }
+}
+
+@Config(qualifiers = "en-w411dp-h891dp-notnight-xxhdpi")
+class FrenchPressEnLightTest : ScreenFrenchPressTests("en", "light")
+

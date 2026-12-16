@@ -29,7 +29,7 @@ jobs:
           cache-read-only: true
 
       - name: Screen tests with slow Room queries
-        run: ./gradlew --console=plain :app:testDebugUnitTest --tests 'dev.mateux.caparao.ui.screens.*' -PscreenTests.slowQueryMs=30
+        run: ./gradlew --console=plain :app:testDebugUnitTest --tests 'dev.mateux.catucai.ui.screens.*' -PscreenTests.slowQueryMs=30
 
       - name: Upload test reports
         if: failure()

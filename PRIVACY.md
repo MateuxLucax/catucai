@@ -1,8 +1,8 @@
-# Caparaó privacy policy
+# Catucaí privacy policy
 
-Last updated: 2026-11-13 · [Português](#política-de-privacidade-do-caparaó)
+Last updated: 2026-11-13 · [Português](#política-de-privacidade-do-catucaí)
 
-Caparaó is a companion app for the Timemore Dot coffee scale, for Android phones and Wear OS watches. This policy
+Catucaí is a companion app for the Timemore Dot coffee scale, for Android phones and Wear OS watches. This policy
 explains what the app does with your data.
 
 ## Data stored on your device
@@ -49,11 +49,11 @@ mateuxlucax@gmail.com
 
 ---
 
-# Política de privacidade do Caparaó
+# Política de privacidade do Catucaí
 
 Última atualização: 2026-11-13
 
-O Caparaó é um app para a balança de café Timemore Dot, para celulares Android e relógios Wear OS. Esta política
+O Catucaí é um app para a balança de café Timemore Dot, para celulares Android e relógios Wear OS. Esta política
 explica o que o app faz com os seus dados.
 
 ## Dados guardados no seu aparelho

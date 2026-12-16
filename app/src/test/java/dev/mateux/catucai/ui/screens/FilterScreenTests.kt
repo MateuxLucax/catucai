@@ -1,0 +1,331 @@
+package dev.mateux.catucai.ui.screens
+import org.junit.experimental.categories.Category
+import dev.mateux.catucai.RobolectricTest
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.assertContentDescriptionEquals
+import androidx.compose.ui.test.isSelectable
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.test.espresso.Espresso
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import dev.mateux.catucai.R
+import dev.mateux.catucai.data.local.BuiltInRecipes
+import dev.mateux.catucai.model.BrewMode
+import dev.mateux.catucai.model.Recipe
+import dev.mateux.catucai.model.RecipeStep
+import dev.mateux.catucai.model.StepKind
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.performScrollTo
+import kotlinx.coroutines.runBlocking
+import dev.mateux.catucai.brew.StepState
+import dev.mateux.catucai.brew.Pace
+import dev.mateux.catucai.model.BrewPhase
+import dev.mateux.catucai.ui.brew.BrewStep
+import dev.mateux.catucai.ui.brew.BrewUiState
+import dev.mateux.catucai.ui.brew.GuidedStep
+import dev.mateux.catucai.ui.brew.DEFAULT_RINSE_GRAMS
+import dev.mateux.catucai.ui.format.Format
+import dev.mateux.catucai.ui.theme.AppTheme
+import dev.mateux.catucai.brew.RatioBand
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+@OptIn(ExperimentalTestApi::class)
+@Category(RobolectricTest::class)
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+abstract class ScreenFilterTests(lang: String, theme: String) : ScreenTestSupport(lang, theme) {
+    @Test
+    fun filterPreparationStartsOverAfterAStepBack() {
+        settings.brew.setLastRecipeId(BrewMode.FILTER, BuiltInRecipes.V60_ID)
+        open("synthetic-filter-lift", 0)
+        click(R.string.mode_filter)
+        compose.waitUntilAtLeastOneExists(hasText("V60 One and Done") and isSelectable(), 5_000)
+        compose.onNode(hasText("V60 One and Done") and isSelectable()).performScrollTo().performClick()
+        click(R.string.next)
+        click(R.string.next)
+        waitForPreparation()
+        compose.onNodeWithTag("prep-next").performClick()
+        compose.waitUntilAtLeastOneExists(hasTestTag("prep-step-grind"), 5_000)
+        tapBack()
+        compose.waitUntilAtLeastOneExists(hasTestTag("prep-step-rdt"), 5_000)
+        tapBack()
+        compose.waitUntilAtLeastOneExists(hasTestTag("weigh-step-next"), 5_000)
+        compose.onNodeWithTag("weigh-step-next").performClick()
+        waitForPreparation()
+        compose.onNodeWithTag("prep-step-rdt").assertIsDisplayed()
+    }
+
+    @Test
+    fun filter() {
+        val scale = open("synthetic-filter-lift", 0)
+        click(R.string.mode_filter)
+        compose.waitUntilAtLeastOneExists(hasText(text(R.string.free_brew)), 5_000)
+        compose.waitForIdle()
+        click(R.string.free_brew)
+        click(R.string.next)
+        click(R.string.next)
+        click(R.string.prepare_ready)
+        playUntilShown(scale, R.string.taring, 2_000)
+        compose.waitForIdle()
+        playUntilShown(scale, R.string.filter_ready, 7_000)
+        compose.waitForIdle()
+        play(scale, 60_000)
+        compose.waitForIdle()
+        play(scale, 90_000)
+        compose.waitForIdle()
+        compose.onNodeWithText(text(R.string.filter_paused)).assertIsDisplayed()
+        compose.onNodeWithText(text(R.string.filter_paused_hint)).assertIsDisplayed()
+        compose.onNode(hasText(text(R.string.done)) and hasClickAction()).assertIsDisplayed()
+        compose.onNode(hasText(text(R.string.done)) and hasClickAction()).performClick()
+        compose.waitUntilAtLeastOneExists(hasText(text(R.string.brew_saved)), 5_000)
+        compose.waitForIdle()
+        compose.onNode(hasText(text(R.string.done)) and hasClickAction()).performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitUntilAtLeastOneExists(hasText(text(R.string.tab_brews)), 5_000)
+        compose.onNodeWithText(text(R.string.tab_brews)).performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitUntilAtLeastOneExists(hasText(" ${text(R.string.unit_grams)} →", substring = true), 5_000)
+        compose.onAllNodes(hasText(" ${text(R.string.unit_grams)} →", substring = true))[0].performSemanticsAction(SemanticsActions.OnClick)
+        waitForBrewDetail()
+        compose.waitForIdle()
+    }
+
+    @Test
+    fun filterPrepareStepWaitsForReady() {
+        settings.brew.setLastRecipeId(BrewMode.FILTER, BuiltInRecipes.V60_ID)
+        val scale = open("synthetic-filter-lift", 0)
+        click(R.string.mode_filter)
+        compose.waitUntilAtLeastOneExists(hasText("V60 One and Done") and isSelectable(), 5_000)
+        compose.onNode(hasText("V60 One and Done") and isSelectable()).performScrollTo().performClick()
+        compose.waitForIdle()
+        click(R.string.next)
+        val beanWeighTares = scale.tareCommands
+        click(R.string.next)
+
+        waitForPreparation()
+        assertEquals("the filter is not tared during preparation", beanWeighTares, scale.tareCommands)
+        compose.onNodeWithContentDescription(
+            context.getString(R.string.milestone_and_step, text(R.string.milestone_prepare), text(R.string.prep_rdt_title)),
+        ).assertIsDisplayed()
+        compose.onNodeWithTag("prep-dose").assertIsDisplayed()
+        listOf("rdt", "grind", "dripper", "rinse", "grounds").forEachIndexed { index, tag ->
+            compose.waitUntilAtLeastOneExists(hasTestTag("prep-step-$tag"), 5_000)
+            if (tag == "rinse") {
+                compose.onNodeWithTag("rinse-ring").assertIsDisplayed()
+                    .assertContentDescriptionEquals(context.getString(R.string.prep_rinse_poured, "0", "50"))
+                compose.onNodeWithTag("rinse-target").assertTextContains(DEFAULT_RINSE_GRAMS.toInt().toString(), substring = true)
+            }
+            if (index < 4) compose.onNodeWithTag("prep-next").performClick()
+            compose.waitForIdle()
+        }
+        assertEquals("the screens and the rinse never tare", beanWeighTares, scale.tareCommands)
+        compose.onNodeWithTag("prep-ready").assertIsDisplayed().assertIsEnabled()
+
+        click(R.string.prepare_ready)
+        compose.waitForIdle()
+        assertTrue("Ready starts the tare", scale.tareCommands > 0)
+        playUntilShown(scale, R.string.taring, 2_000)
+    }
+
+    @Test
+    fun filterFreeBrewKeepsItsManualControls() {
+        settings.brew.setLastRecipeId(BrewMode.FILTER, BuiltInRecipes.V60_ID)
+        open("idle-5min", 0)
+        click(R.string.mode_filter)
+        compose.waitUntilAtLeastOneExists(hasText(text(R.string.free_brew)), 5_000)
+        compose.waitForIdle()
+
+        compose.onNodeWithText(text(R.string.ratio_caption)).assertIsDisplayed()
+        compose.onNodeWithContentDescription(text(R.string.ratio_less)).assertIsDisplayed()
+        compose.onNodeWithContentDescription(text(R.string.ratio_more)).assertIsDisplayed()
+    }
+
+    @Test
+    fun filterGuide() {
+        val recipe = Recipe(
+            id = "screen-test-guide", name = "V60 · 15 g", mode = BrewMode.FILTER, method = "V60", doseGrams = 15.0, targetRatio = 17.0,
+            steps = listOf(
+                RecipeStep(StepKind.BLOOM, 50.0, 0),
+                RecipeStep(StepKind.WAIT, null, 10_000),
+                RecipeStep(StepKind.SWIRL, null, 30_000),
+                RecipeStep(StepKind.POUR, 100.0, 35_000),
+                RecipeStep(StepKind.POUR, 150.0, 50_000),
+                RecipeStep(StepKind.POUR, 200.0, 60_000),
+            ),
+            createdAt = 0, updatedAt = 0,
+        )
+        runBlocking { recipes.save(recipe) }
+        settings.brew.setLastRecipeId(BrewMode.FILTER, recipe.id)
+        val scale = open("synthetic-filter-lift", 0)
+        click(R.string.mode_filter)
+        compose.waitUntilAtLeastOneExists(hasText(recipe.name), 5_000)
+        compose.onNode(hasText(recipe.name) and isSelectable()).performScrollTo().performClick()
+        compose.waitForIdle()
+        click(R.string.next)
+        click(R.string.next)
+        click(R.string.prepare_ready)
+        compose.waitUntil(5_000) { compose.onAllNodes(hasText(text(R.string.ratio_caption))).fetchSemanticsNodes().isEmpty() }
+        play(scale, 24_000)
+        compose.waitUntilAtLeastOneExists(hasText(context.getString(R.string.guide_bloom, Format.grams(50.0, locale))), 5_000)
+        compose.waitForIdle()
+        val counterPrefix = context.getString(R.string.step_of_named, 1, recipe.steps.size, "").substringBefore("1")
+        compose.onAllNodes(hasText(counterPrefix, substring = true)).assertCountEquals(0)
+        compose.onNodeWithContentDescription(
+            context.getString(R.string.milestone_and_step, text(R.string.milestone_brew), text(R.string.step_bloom)),
+        ).assertIsDisplayed()
+        compose.onNodeWithTag("milestone-fill-6", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("milestone-fill-7", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("milestone-fill-8", useUnmergedTree = true).assertDoesNotExist()
+        play(scale, 45_000)
+        compose.waitUntilAtLeastOneExists(hasText(text(R.string.guide_wait)), 5_000)
+        compose.onNodeWithTag("countdown-ring").assertIsDisplayed()
+        compose.waitForIdle()
+        play(scale, 52_000)
+        compose.waitUntilAtLeastOneExists(hasText(text(R.string.guide_swirl)), 5_000)
+        compose.onNodeWithTag("countdown-ring").assertIsDisplayed()
+        compose.waitForIdle()
+        compose.onNodeWithContentDescription(
+            context.getString(R.string.milestone_and_step, text(R.string.milestone_brew), text(R.string.step_swirl)),
+        ).assertIsDisplayed()
+        compose.onNodeWithTag("milestone-fill-8", useUnmergedTree = true).assertExists()
+        play(scale, 59_000)
+        compose.waitUntilAtLeastOneExists(hasText(context.getString(R.string.guide_pour, Format.grams(100.0, locale))), 5_000)
+        compose.waitForIdle()
+        play(scale, 69_000)
+        compose.waitUntilAtLeastOneExists(hasText(context.getString(R.string.guide_pour, Format.grams(150.0, locale))), 5_000)
+        compose.waitForIdle()
+        play(scale, 89_500)
+        compose.waitUntilAtLeastOneExists(hasText(text(R.string.guide_drawdown)), 5_000)
+        compose.waitForIdle()
+        play(scale, 90_000)
+        compose.waitUntilAtLeastOneExists(hasText(text(R.string.brew_saved)), 5_000)
+        compose.waitForIdle()
+        compose.onNode(hasText(text(R.string.done)) and hasClickAction()).performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitUntilAtLeastOneExists(hasText(text(R.string.tab_brews)), 5_000)
+        compose.onNodeWithText(text(R.string.tab_brews)).performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitUntilAtLeastOneExists(hasText(" ${text(R.string.unit_grams)} →", substring = true), 5_000)
+    }
+
+    @Test
+    fun filterDrawdownShowsThreeDrainTimeStatesAndOmitsTheBarWithoutARange() {
+        val recipe = Recipe(
+            id = "drain-time-screen", name = "Drain time", mode = BrewMode.FILTER, method = "V60",
+            doseGrams = 15.0, targetRatio = 16.0,
+            targetMinMs = 120_000, targetMaxMs = 150_000,
+            steps = listOf(RecipeStep(StepKind.POUR, 240.0, 0)), createdAt = 0, updatedAt = 0,
+        )
+        val pouringRecipe = recipe.copy(
+            steps = listOf(RecipeStep(StepKind.BLOOM, 40.0, 0), RecipeStep(StepKind.POUR, 240.0, 30_000)),
+        )
+        fun state(elapsedMs: Long, shownRecipe: Recipe = recipe, phase: BrewPhase = BrewPhase.BREWING): BrewUiState {
+            val guidedSteps = if (shownRecipe == pouringRecipe) 2 else 1
+            val targetMinMs = shownRecipe.targetMinMs
+            val targetMaxMs = shownRecipe.targetMaxMs
+            val drainWindow = when {
+                shownRecipe.mode != BrewMode.FILTER || targetMinMs == null || targetMaxMs == null ||
+                    shownRecipe.steps.size != guidedSteps -> null
+                elapsedMs < targetMinMs -> BrewUiState.Window.BEFORE
+                elapsedMs <= targetMaxMs -> BrewUiState.Window.INSIDE
+                else -> BrewUiState.Window.PAST
+            }
+            return BrewUiState(
+                mode = shownRecipe.mode,
+                step = BrewStep.LIVE,
+                phase = phase,
+                elapsedMs = elapsedMs,
+                drainWindow = drainWindow,
+                recipe = shownRecipe,
+                guide = StepState(1, 1f, null, null, null, null),
+            )
+        }
+
+        var current by mutableStateOf(state(100_000, pouringRecipe))
+        compose.setContent { AppTheme { GuidedStep(current) {} } }
+        compose.onNodeWithTag("drain-time-progress").assertDoesNotExist()
+
+        current = state(100_000)
+        compose.waitForIdle()
+        compose.onNodeWithTag("drain-time-before").assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.drain_time_ideal_range, "02:00", "02:30")).assertIsDisplayed()
+
+        current = state(132_000)
+        compose.waitForIdle()
+        compose.onNodeWithTag("drain-time-inside").assertIsDisplayed()
+        compose.onNodeWithText(text(R.string.drain_time_in_range)).assertIsDisplayed()
+
+        current = state(132_000, phase = BrewPhase.PAUSED)
+        compose.waitForIdle()
+        compose.onNodeWithTag("drain-time-inside").assertIsDisplayed()
+        compose.onNodeWithTag("drain-time-progress").assertIsDisplayed()
+
+        current = state(161_000)
+        compose.waitForIdle()
+        compose.onNodeWithTag("drain-time-past").assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.drain_time_past_range, 11, text(R.string.unit_seconds))).assertIsDisplayed()
+
+        current = state(132_000, recipe.copy(targetMinMs = null, targetMaxMs = null))
+        compose.waitForIdle()
+        compose.onNodeWithTag("drain-time-progress").assertDoesNotExist()
+
+        current = state(132_000, recipe.copy(mode = BrewMode.FRENCH_PRESS, method = "French press"))
+        compose.waitForIdle()
+        compose.onNodeWithTag("drain-time-progress").assertDoesNotExist()
+        current = state(132_000, recipe.copy(mode = BrewMode.ESPRESSO, method = "Espresso"))
+        compose.waitForIdle()
+        compose.onNodeWithTag("drain-time-progress").assertDoesNotExist()
+    }
+
+    @Test
+    fun guidedPourShowsItsTargetAndTheLiveFlow() {
+        fun state(flow: Double) = BrewUiState(
+            mode = BrewMode.FILTER,
+            step = BrewStep.LIVE,
+            flowGramsPerSecond = flow,
+            weightGrams = 30.0,
+            recipe = Recipe(
+                id = "live-flow", name = "Live flow", mode = BrewMode.FILTER, method = "V60",
+                doseGrams = 15.0, targetRatio = 16.0,
+                steps = listOf(RecipeStep(StepKind.BLOOM, 45.0, 0)),
+                createdAt = 0, updatedAt = 0,
+            ),
+            guide = StepState(index = 0, progress = 0.5f, dueInMs = null, pace = Pace.ON_TIME, paceMs = 0, overshootGrams = null),
+        )
+
+        var current by mutableStateOf(state(2.0))
+        compose.setContent { AppTheme { GuidedStep(current) {} } }
+        compose.onNodeWithText(context.getString(R.string.guide_bloom, Format.grams(45.0, locale))).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.flow_value, Format.flow(2.0, locale)), substring = true).assertIsDisplayed()
+        compose.onNodeWithTag("live-weight").assertTextContains(Format.grams(30.0, locale), substring = true)
+
+        current = state(3.0)
+        compose.waitForIdle()
+        compose.onNodeWithText(context.getString(R.string.flow_value, Format.flow(3.0, locale)), substring = true).assertIsDisplayed()
+    }
+
+}
+
+@Config(qualifiers = "en-w411dp-h891dp-notnight-xxhdpi")
+class FilterEnLightTest : ScreenFilterTests("en", "light")
+

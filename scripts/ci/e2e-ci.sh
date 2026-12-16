@@ -4,9 +4,9 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 
 runner_temp="${RUNNER_TEMP:-${TMPDIR:-/tmp}}"
-log_dir="$runner_temp/caparao-e2e-logs"
-raw_log_dir="${E2E_RAW_LOG_DIR:-$runner_temp/caparao-e2e-raw-logs}"
-artifact_ready="$runner_temp/caparao-e2e-artifacts-ready"
+log_dir="$runner_temp/catucai-e2e-logs"
+raw_log_dir="${E2E_RAW_LOG_DIR:-$runner_temp/catucai-e2e-raw-logs}"
+artifact_ready="$runner_temp/catucai-e2e-artifacts-ready"
 rm -f "$artifact_ready"
 mkdir -p "$raw_log_dir"
 adb="${ANDROID_HOME:-$HOME/Library/Android/sdk}/platform-tools/adb"

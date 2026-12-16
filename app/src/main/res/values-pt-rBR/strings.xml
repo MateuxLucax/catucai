@@ -74,7 +74,7 @@
     <string name="settings_app">App</string>
     <string name="settings_on">Ativado</string>
     <string name="settings_off">Desativado</string>
-    <string name="settings_about">Caparaó %1$s</string>
+    <string name="settings_about">Catucaí %1$s</string>
     <string name="section_about">Sobre</string>
     <string name="section_server">Servidor</string>
     <string name="server_detail_text">Opcional. Envia cada preparo salvo ao seu servidor.</string>
@@ -94,7 +94,7 @@
     <string name="error_paired_elsewhere">A balança não pareia</string>
     <string name="error_connection_lost">Conexão perdida</string>
     <string name="hint_bluetooth_off">Ligue o Bluetooth e tente de novo.</string>
-    <string name="hint_permission_missing">Permita Dispositivos por perto para o Caparaó nas configurações do app.</string>
+    <string name="hint_permission_missing">Permita Dispositivos por perto para o Catucaí nas configurações do app.</string>
     <string name="hint_not_found">Ligue a balança e chegue mais perto do celular. Se continuar sem aparecer, desligue e ligue.</string>
     <string name="hint_paired_elsewhere">A Dot pareia com um celular por vez. Segure o botão até a luz piscar rápido e tente de novo.</string>
     <string name="hint_connection_lost">A balança desligou ou saiu do alcance. Reconectando.</string>

@@ -8,7 +8,7 @@ val appVersionCode = ((findProperty("versionCode") as String?)?.toInt() ?: 1) + 
 val keystorePath: String? = System.getenv("SIGNING_KEYSTORE_PATH")
 
 android {
-    namespace = "dev.mateux.caparao.wear"
+    namespace = "dev.mateux.catucai.wear"
     compileSdk {
         version = release(37) {
             minorApiLevel = 2
@@ -16,7 +16,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "dev.mateux.caparao"
+        applicationId = "dev.mateux.catucai"
         minSdk = 30
         targetSdk = 37
         versionCode = appVersionCode
@@ -59,7 +59,7 @@ android {
         unitTests.isIncludeAndroidResources = true
         unitTests.all {
             it.jvmArgs("--add-exports=java.base/jdk.internal.access=ALL-UNNAMED", "--add-opens=java.base/java.io=ALL-UNNAMED")
-            it.maxParallelForks = providers.gradleProperty("caparao.testForks").orNull?.toInt() ?: (Runtime.getRuntime().availableProcessors() / 2).coerceIn(1, 4)
+            it.maxParallelForks = providers.gradleProperty("catucai.testForks").orNull?.toInt() ?: (Runtime.getRuntime().availableProcessors() / 2).coerceIn(1, 4)
         }
     }
 

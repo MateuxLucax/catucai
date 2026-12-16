@@ -1,0 +1,26 @@
+package dev.mateux.catucai.data.scale
+
+import dev.mateux.catucai.model.ScaleReading
+import dev.mateux.catucai.model.ScaleState
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.StateFlow
+
+interface ScaleSource {
+    val state: StateFlow<ScaleState>
+
+    val reading: StateFlow<ScaleReading?>
+
+    val readings: SharedFlow<ScaleReading>
+
+    val log: StateFlow<List<String>>
+
+    fun start()
+
+    fun stop()
+
+    fun tare()
+
+    fun timer(action: TimerAction)
+}
+
+enum class TimerAction { START, PAUSE, RESET }

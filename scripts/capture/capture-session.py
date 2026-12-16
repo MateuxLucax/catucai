@@ -122,7 +122,7 @@ class SessionLog:
         self._file = self.path.open("x", encoding="utf-8", newline="\n")
         self._write(
             {
-                "format": "caparao-diagnostic-jsonl",
+                "format": "catucai-diagnostic-jsonl",
                 "format_version": 2,
                 "app_version": APP_NAME,
                 "phone_model": "not-applicable",
@@ -497,7 +497,7 @@ def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="Record a Timemore Dot BLE session as JSONL for RecordedSessionTest.",
         epilog=(
-            "Disconnect Caparaó and any other app from the scale before running. "
+            "Disconnect Catucaí and any other app from the scale before running. "
             "The script owns the BLE link until Ctrl+C."
         ),
     )

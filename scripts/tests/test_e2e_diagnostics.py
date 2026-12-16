@@ -131,7 +131,7 @@ exit "${FAKE_E2E_STATUS:-0}"
 
 class E2EDiagnosticsTest(unittest.TestCase):
     def setUp(self) -> None:
-        self.temp_dir = Path(tempfile.mkdtemp(prefix="caparao-e2e-diagnostics-"))
+        self.temp_dir = Path(tempfile.mkdtemp(prefix="catucai-e2e-diagnostics-"))
         self.addCleanup(shutil.rmtree, self.temp_dir, ignore_errors=True)
         self.log_dir = self.temp_dir / "logs"
         self.log_dir.mkdir()
@@ -342,7 +342,7 @@ class E2EDiagnosticsTest(unittest.TestCase):
     def test_raw_log_is_not_published_when_sanitized_output_write_fails(self) -> None:
         source = self.raw_dir / "server.log"
         source.write_text(f"connected to 5554 token {TOKEN}\n", encoding="utf-8")
-        output = self.temp_dir / "caparao-e2e-logs"
+        output = self.temp_dir / "catucai-e2e-logs"
         output.mkdir()
         (output / "stale.log").write_text(
             f"serial={NUMERIC_SERIAL} token={RUN_TOKEN} mac={MAC}\n",
@@ -557,8 +557,8 @@ class E2EDiagnosticsTest(unittest.TestCase):
         self._write_fake_adb(repo / "sdk")
         runner_temp = repo / "runner-temp"
         runner_temp.mkdir()
-        logs = runner_temp / "caparao-e2e-logs"
-        raw_logs = runner_temp / "caparao-e2e-raw-logs"
+        logs = runner_temp / "catucai-e2e-logs"
+        raw_logs = runner_temp / "catucai-e2e-raw-logs"
         raw_logs.mkdir()
         preserved_data = runner_temp / "user-data.txt"
         preserved_data.write_text("keep this sibling data\n", encoding="utf-8")
@@ -596,7 +596,7 @@ class E2EDiagnosticsTest(unittest.TestCase):
             "_original_open = Path.open\n"
             "def _open(path, mode='r', *args, **kwargs):\n"
             "    if (os.environ.get('INJECT_DIAGNOSTIC_WRITE_FAILURE') == '1'\n"
-            "            and path.parent.name.startswith('.caparao-e2e-logs.') and 'w' in mode):\n"
+            "            and path.parent.name.startswith('.catucai-e2e-logs.') and 'w' in mode):\n"
             "        raise OSError(5, 'injected artifact write failure')\n"
             "    return _original_open(path, mode, *args, **kwargs)\n"
             "Path.open = _open\n",
