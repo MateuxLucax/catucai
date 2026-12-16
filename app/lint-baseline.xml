@@ -7,7 +7,7 @@
         errorLine1="    const val PERMISSION = Manifest.permission.ACCESS_LOCAL_NETWORK"
         errorLine2="                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/data/network/LocalNetwork.kt"
+            file="src/main/java/dev/mateux/catucai/data/network/LocalNetwork.kt"
             line="12"
             column="28"/>
     </issue>
@@ -18,7 +18,7 @@
         errorLine1="    ContextCompat.checkSelfPermission(context, android.Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED"
         errorLine2="                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/RatingReminderNotifications.kt"
+            file="src/main/java/dev/mateux/catucai/ui/RatingReminderNotifications.kt"
             line="39"
             column="48"/>
     </issue>
@@ -29,7 +29,7 @@
         errorLine1="    return if (locales.isEmpty) context else context.createConfigurationContext(Configuration(context.resources.configuration).apply { setLocales(locales) })"
         errorLine2="                                                                                                                                       ~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/WidgetSupport.kt"
+            file="src/main/java/dev/mateux/catucai/WidgetSupport.kt"
             line="80"
             column="136"/>
     </issue>
@@ -40,7 +40,7 @@
         errorLine1="                    CoffeeEditorScreen(viewModel(key = &quot;coffee-editor-${shown.hashCode()}&quot;) { viewModels.coffeeEditor(createSavedStateHandle(), shown.form) }, bags) { backStack.popEntry(shown) }"
         errorLine2="                                                                        ~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/App.kt"
+            file="src/main/java/dev/mateux/catucai/ui/App.kt"
             line="328"
             column="73"/>
     </issue>
@@ -51,7 +51,7 @@
         errorLine1="        SettingsScreen(server, scale, viewModel(factory = viewModelFactory), diagnostics, actions, versionName, onOpen, Modifier.padding(padding))"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/App.kt"
+            file="src/main/java/dev/mateux/catucai/ui/App.kt"
             line="530"
             column="9"/>
     </issue>
@@ -62,7 +62,7 @@
         errorLine1="            NotesCard(state, viewModel)"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/brews/BrewDetailScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/brews/BrewDetailScreen.kt"
             line="107"
             column="13"/>
     </issue>
@@ -73,7 +73,7 @@
         errorLine1="                    BrewStep.PREPARE_PORTAFILTER -> PreparationStep("
         errorLine2="                                                    ^">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/brew/BrewScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/brew/BrewScreen.kt"
             line="255"
             column="53"/>
     </issue>
@@ -84,7 +84,7 @@
         errorLine1="                    BrewStep.LIVE -> LiveStep(rolledBack(state, viewModel::rollDone), viewModel, guided) { confirmStop.value = true }"
         errorLine2="                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/brew/BrewScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/brew/BrewScreen.kt"
             line="264"
             column="38"/>
     </issue>
@@ -95,7 +95,7 @@
         errorLine1="                        CoffeeStep.COFFEE -> CoffeeFields(viewModel, form, others, labelDraft, reading, onLabelLine, onRead = ::takeLabelPhoto)"
         errorLine2="                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/coffees/CoffeeEditor.kt"
+            file="src/main/java/dev/mateux/catucai/ui/coffees/CoffeeEditor.kt"
             line="203"
             column="46"/>
     </issue>
@@ -106,7 +106,7 @@
         errorLine1="                        CoffeeStep.ORIGIN -> OriginFields(viewModel, form, others, labelDraft, onLabelLine)"
         errorLine2="                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/coffees/CoffeeEditor.kt"
+            file="src/main/java/dev/mateux/catucai/ui/coffees/CoffeeEditor.kt"
             line="204"
             column="46"/>
     </issue>
@@ -117,7 +117,7 @@
         errorLine1="                        CoffeeStep.BAG -> BagFields(viewModel, form, others, now = bagsViewModel::now)"
         errorLine2="                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/coffees/CoffeeEditor.kt"
+            file="src/main/java/dev/mateux/catucai/ui/coffees/CoffeeEditor.kt"
             line="205"
             column="43"/>
     </issue>
@@ -128,7 +128,7 @@
         errorLine1="                        CoffeeStep.TASTING -> TastingFields(viewModel, form, others, labelDraft, onLabelLine, tastingNote) { tastingNote = it }"
         errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/coffees/CoffeeEditor.kt"
+            file="src/main/java/dev/mateux/catucai/ui/coffees/CoffeeEditor.kt"
             line="206"
             column="47"/>
     </issue>
@@ -139,7 +139,7 @@
         errorLine1="            Live(state, actions, onBrew, viewModel, bottomInset, onSave = { saving = listOf(state.brewedGrams, (state.reading?.timerSeconds ?: 0).toDouble()) })"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/home/HomeScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/home/HomeScreen.kt"
             line="105"
             column="13"/>
     </issue>
@@ -150,7 +150,7 @@
         errorLine1="            Controls(state, connected, viewModel)"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/home/HomeScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/home/HomeScreen.kt"
             line="177"
             column="13"/>
     </issue>
@@ -161,7 +161,7 @@
         errorLine1="    Surface(Modifier.fillMaxSize()) { Steps(viewModel, server, actions, onFinished) }"
         errorLine2="                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/onboarding/OnboardingScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/onboarding/OnboardingScreen.kt"
             line="73"
             column="39"/>
     </issue>
@@ -172,7 +172,7 @@
         errorLine1="                    OnboardingStep.SCALE -> ConnectScale(viewModel, actions)"
         errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/onboarding/OnboardingScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/onboarding/OnboardingScreen.kt"
             line="120"
             column="45"/>
     </issue>
@@ -183,7 +183,7 @@
         errorLine1="                    OnboardingStep.SERVER -> ServerStep(server, url, { url = it }, token, { token = it }, actions)"
         errorLine2="                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/onboarding/OnboardingScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/onboarding/OnboardingScreen.kt"
             line="121"
             column="46"/>
     </issue>
@@ -194,7 +194,7 @@
         errorLine1="    ServerForm(server, url, onUrlChange, token, onTokenChange, actions)"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/onboarding/OnboardingScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/onboarding/OnboardingScreen.kt"
             line="225"
             column="5"/>
     </issue>
@@ -205,7 +205,7 @@
         errorLine1="                Form(form, state.errors, viewModel)"
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/recipes/RecipeEditorScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/recipes/RecipeEditorScreen.kt"
             line="181"
             column="17"/>
     </issue>
@@ -216,7 +216,7 @@
         errorLine1="                        Method(form, Field.METHOD in state.errors, viewModel)"
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/recipes/RecipeEditorScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/recipes/RecipeEditorScreen.kt"
             line="195"
             column="25"/>
     </issue>
@@ -227,7 +227,7 @@
         errorLine1="        Window(form, Field.WINDOW in errors, viewModel)"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/recipes/RecipeEditorScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/recipes/RecipeEditorScreen.kt"
             line="252"
             column="9"/>
     </issue>
@@ -238,7 +238,7 @@
         errorLine1="        Steps(form, Field.STEPS in errors, Field.WINDOW in errors, viewModel)"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/recipes/RecipeEditorScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/recipes/RecipeEditorScreen.kt"
             line="254"
             column="9"/>
     </issue>
@@ -249,7 +249,7 @@
         errorLine1="    Notes(form, viewModel)"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/recipes/RecipeEditorScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/recipes/RecipeEditorScreen.kt"
             line="256"
             column="5"/>
     </issue>
@@ -260,7 +260,7 @@
         errorLine1="    Window(form, windowError, viewModel)"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/recipes/RecipeEditorScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/recipes/RecipeEditorScreen.kt"
             line="383"
             column="5"/>
     </issue>
@@ -271,7 +271,7 @@
         errorLine1="    ServerForm(viewModel, url, { url = it }, token, { token = it }, actions)"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/settings/ServerSection.kt"
+            file="src/main/java/dev/mateux/catucai/ui/settings/ServerSection.kt"
             line="57"
             column="5"/>
     </issue>
@@ -282,7 +282,7 @@
         errorLine1="                SettingsDetail.Scale -> ScaleSection(scale, actions)"
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/settings/SettingsScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/settings/SettingsScreen.kt"
             line="356"
             column="41"/>
     </issue>
@@ -293,7 +293,7 @@
         errorLine1="                SettingsDetail.Server -> ServerSection(server, actions)"
         errorLine2="                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/settings/SettingsScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/settings/SettingsScreen.kt"
             line="357"
             column="42"/>
     </issue>
@@ -304,7 +304,7 @@
         errorLine1="                SettingsDetail.Diagnostics -> if (diagnostics.available) DiagnosticsSection(diagnostics)"
         errorLine2="                                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/settings/SettingsScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/settings/SettingsScreen.kt"
             line="358"
             column="74"/>
     </issue>
@@ -315,7 +315,7 @@
         errorLine1="                SettingsDetail.PrepSteps -> PrepStepsSection(targets)"
         errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/settings/SettingsScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/settings/SettingsScreen.kt"
             line="359"
             column="45"/>
     </issue>
@@ -326,7 +326,7 @@
         errorLine1="                SettingsDetail.Alerts -> GuideAlertsSection(targets)"
         errorLine2="                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/settings/SettingsScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/settings/SettingsScreen.kt"
             line="360"
             column="42"/>
     </issue>
@@ -337,7 +337,7 @@
         errorLine1="    val settingsServer: ServerViewModel = viewModel(key = &quot;server-settings&quot;, factory = viewModelFactory)"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/App.kt"
+            file="src/main/java/dev/mateux/catucai/ui/App.kt"
             line="159"
             column="5"/>
     </issue>
@@ -348,7 +348,7 @@
         errorLine1="    val settingsScale: ScaleStatusViewModel = viewModel(factory = viewModelFactory)"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/App.kt"
+            file="src/main/java/dev/mateux/catucai/ui/App.kt"
             line="160"
             column="5"/>
     </issue>
@@ -359,7 +359,7 @@
         errorLine1="    val settingsDiagnostics: CaptureViewModel = viewModel(factory = viewModelFactory)"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/App.kt"
+            file="src/main/java/dev/mateux/catucai/ui/App.kt"
             line="161"
             column="5"/>
     </issue>
@@ -370,7 +370,7 @@
         errorLine1="                val brew = viewModel(key = &quot;brew-${shown.mode.name}&quot;) { viewModels.brew(shown.mode) }"
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/App.kt"
+            file="src/main/java/dev/mateux/catucai/ui/App.kt"
             line="234"
             column="17"/>
     </issue>
@@ -381,7 +381,7 @@
         errorLine1="                val detail = viewModel(key = &quot;detail-${shown.id}&quot;) { viewModels.brewDetail(shown.id) }"
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/App.kt"
+            file="src/main/java/dev/mateux/catucai/ui/App.kt"
             line="269"
             column="17"/>
     </issue>
@@ -392,7 +392,7 @@
         errorLine1="                val rating = viewModel(key = &quot;rating-${shown.id}&quot;) { viewModels.brewRating(shown.id) }"
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/App.kt"
+            file="src/main/java/dev/mateux/catucai/ui/App.kt"
             line="280"
             column="17"/>
     </issue>
@@ -403,7 +403,7 @@
         errorLine1="                val suggestion = viewModel(key = &quot;suggestion-${shown.id}&quot;) { viewModels.brewSuggestion(shown.id) }"
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/App.kt"
+            file="src/main/java/dev/mateux/catucai/ui/App.kt"
             line="294"
             column="17"/>
     </issue>
@@ -414,7 +414,7 @@
         errorLine1="                val detail = viewModel(key = &quot;coffee-${shown.id}&quot;) { viewModels.coffeeBag(shown.id) }"
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/App.kt"
+            file="src/main/java/dev/mateux/catucai/ui/App.kt"
             line="308"
             column="17"/>
     </issue>
@@ -425,7 +425,7 @@
         errorLine1="                val bags: CoffeeBagsViewModel = viewModel(factory = viewModelFactory)"
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/App.kt"
+            file="src/main/java/dev/mateux/catucai/ui/App.kt"
             line="326"
             column="17"/>
     </issue>
@@ -436,7 +436,7 @@
         errorLine1="                val adjustment = viewModel(key = &quot;adjustment-${shown.bagId}-${shown.recipeId}&quot;) {"
         errorLine2="                ^">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/App.kt"
+            file="src/main/java/dev/mateux/catucai/ui/App.kt"
             line="332"
             column="17"/>
     </issue>
@@ -447,7 +447,7 @@
         errorLine1="    val scale: HomeViewModel = viewModel(factory = viewModelFactory)"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/App.kt"
+            file="src/main/java/dev/mateux/catucai/ui/App.kt"
             line="445"
             column="5"/>
     </issue>
@@ -458,7 +458,7 @@
         errorLine1="    val recipes: RecipesViewModel = viewModel(factory = viewModelFactory)"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/App.kt"
+            file="src/main/java/dev/mateux/catucai/ui/App.kt"
             line="446"
             column="5"/>
     </issue>
@@ -480,7 +480,7 @@
         errorLine1="    val icon = checkNotNull(context.getDrawable(mode.icon)).mutate()"
         errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/RatingReminderNotifications.kt"
+            file="src/main/java/dev/mateux/catucai/ui/RatingReminderNotifications.kt"
             line="135"
             column="29"/>
     </issue>
@@ -630,7 +630,7 @@
         errorLine1="            prefs.edit().putBoolean(GRAYSCALE_CHROME, on).apply()"
         errorLine2="            ~~~~~~~~~~~~">
         <location
-            file="src/debug/java/dev/mateux/caparao/DebugScaleHooks.kt"
+            file="src/debug/java/dev/mateux/catucai/DebugScaleHooks.kt"
             line="32"
             column="13"/>
     </issue>
@@ -641,7 +641,7 @@
         errorLine1="    val bitmap = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888)"
         errorLine2="                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/RatingReminderNotifications.kt"
+            file="src/main/java/dev/mateux/catucai/ui/RatingReminderNotifications.kt"
             line="132"
             column="18"/>
     </issue>
@@ -652,7 +652,7 @@
         errorLine1="val LocalChromeExperiment = staticCompositionLocalOf&lt;ChromeExperiment?> { null }"
         errorLine2="~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/theme/ChromeExperiment.kt"
+            file="src/main/java/dev/mateux/catucai/ui/theme/ChromeExperiment.kt"
             line="11"
             column="1"/>
     </issue>
@@ -663,7 +663,7 @@
         errorLine1="val LocalAccentScheme = staticCompositionLocalOf&lt;ColorScheme?> { null }"
         errorLine2="~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/theme/ChromeExperiment.kt"
+            file="src/main/java/dev/mateux/catucai/ui/theme/ChromeExperiment.kt"
             line="13"
             column="1"/>
     </issue>
@@ -674,7 +674,7 @@
         errorLine1="internal val LocalSystemBack = compositionLocalOf&lt;((() -> Unit)?) -> Unit> { {} }"
         errorLine2="~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/components/SystemBack.kt"
+            file="src/main/java/dev/mateux/catucai/ui/components/SystemBack.kt"
             line="9"
             column="1"/>
     </issue>
@@ -685,7 +685,7 @@
         errorLine1="val LocalEnergyHues = staticCompositionLocalOf { energyHues(Palette.BRAND, dark = false) }"
         errorLine2="~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/theme/Theme.kt"
+            file="src/main/java/dev/mateux/catucai/ui/theme/Theme.kt"
             line="24"
             column="1"/>
     </issue>
@@ -696,7 +696,7 @@
         errorLine1="val LocalWallClock = staticCompositionLocalOf&lt;() -> Long> { System::currentTimeMillis }"
         errorLine2="~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/theme/WallClock.kt"
+            file="src/main/java/dev/mateux/catucai/ui/theme/WallClock.kt"
             line="5"
             column="1"/>
     </issue>
@@ -707,7 +707,7 @@
         errorLine1="fun BrewDetailScreen("
         errorLine2="    ~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/brews/BrewDetailScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/brews/BrewDetailScreen.kt"
             line="58"
             column="5"/>
     </issue>
@@ -718,7 +718,7 @@
         errorLine1="fun BrewRating(rating: Int?, onRate: (Int?) -> Unit) {"
         errorLine2="    ~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/components/BrewNotes.kt"
+            file="src/main/java/dev/mateux/catucai/ui/components/BrewNotes.kt"
             line="85"
             column="5"/>
     </issue>
@@ -729,7 +729,7 @@
         errorLine1="fun BrewRatingScreen(viewModel: BrewRatingViewModel, onSuggest: () -> Unit = {}, onClose: () -> Unit) {"
         errorLine2="    ~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/brews/BrewRatingScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/brews/BrewRatingScreen.kt"
             line="90"
             column="5"/>
     </issue>
@@ -740,7 +740,7 @@
         errorLine1="fun BrewScreen("
         errorLine2="    ~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/brew/BrewScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/brew/BrewScreen.kt"
             line="83"
             column="5"/>
     </issue>
@@ -751,7 +751,7 @@
         errorLine1="fun BrewSuggestionScreen(viewModel: BrewSuggestionViewModel, onEditAdjustment: (bagId: String, recipeId: String) -> Unit, onClose: () -> Unit) {"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/brews/BrewSuggestionScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/brews/BrewSuggestionScreen.kt"
             line="67"
             column="5"/>
     </issue>
@@ -762,7 +762,7 @@
         errorLine1="fun CoffeeAdjustmentScreen(viewModel: CoffeeAdjustmentViewModel, onClose: () -> Unit) {"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/coffees/CoffeeAdjustmentScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/coffees/CoffeeAdjustmentScreen.kt"
             line="73"
             column="5"/>
     </issue>
@@ -773,7 +773,7 @@
         errorLine1="fun CoffeeBagDetailScreen("
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/coffees/CoffeeBagDetailScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/coffees/CoffeeBagDetailScreen.kt"
             line="101"
             column="5"/>
     </issue>
@@ -784,7 +784,7 @@
         errorLine1="fun CoffeeEditorScreen(viewModel: CoffeeEditorViewModel, bagsViewModel: CoffeeBagsViewModel, onClose: () -> Unit) {"
         errorLine2="    ~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/coffees/CoffeeEditor.kt"
+            file="src/main/java/dev/mateux/catucai/ui/coffees/CoffeeEditor.kt"
             line="79"
             column="5"/>
     </issue>
@@ -795,7 +795,7 @@
         errorLine1="fun CoffeeStep("
         errorLine2="    ~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/brew/CoffeeStep.kt"
+            file="src/main/java/dev/mateux/catucai/ui/brew/CoffeeStep.kt"
             line="47"
             column="5"/>
     </issue>
@@ -806,7 +806,7 @@
         errorLine1="fun DoseStep("
         errorLine2="    ~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/brew/DoseSteps.kt"
+            file="src/main/java/dev/mateux/catucai/ui/brew/DoseSteps.kt"
             line="87"
             column="5"/>
     </issue>
@@ -817,7 +817,7 @@
         errorLine1="fun OnboardingScreen(viewModel: OnboardingViewModel, server: ServerViewModel, actions: AppActions, onFinished: () -> Unit) {"
         errorLine2="    ~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/onboarding/OnboardingScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/onboarding/OnboardingScreen.kt"
             line="72"
             column="5"/>
     </issue>
@@ -828,7 +828,7 @@
         errorLine1="fun RecipeEditorScreen(viewModel: RecipeEditorViewModel, onClose: () -> Unit) {"
         errorLine2="    ~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/recipes/RecipeEditorScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/recipes/RecipeEditorScreen.kt"
             line="125"
             column="5"/>
     </issue>
@@ -839,7 +839,7 @@
         errorLine1="fun CopyLogButton(log: List&lt;String>) {"
         errorLine2="    ~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/components/Scale.kt"
+            file="src/main/java/dev/mateux/catucai/ui/components/Scale.kt"
             line="115"
             column="5"/>
     </issue>
@@ -850,7 +850,7 @@
         errorLine1="fun ServerForm("
         errorLine2="    ~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/server/ServerSection.kt"
+            file="src/main/java/dev/mateux/catucai/ui/server/ServerSection.kt"
             line="50"
             column="5"/>
     </issue>
@@ -861,7 +861,7 @@
         errorLine1="fun SettingsDetailScreen("
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/settings/SettingsScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/settings/SettingsScreen.kt"
             line="345"
             column="5"/>
     </issue>
@@ -872,7 +872,7 @@
         errorLine1="fun StatusLine(ok: Boolean?, text: String, detail: String? = null, busy: Boolean = false) {"
         errorLine2="    ~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/components/StatusLine.kt"
+            file="src/main/java/dev/mateux/catucai/ui/components/StatusLine.kt"
             line="23"
             column="5"/>
     </issue>
@@ -883,7 +883,7 @@
         errorLine1="fun WeighStep(state: BrewUiState, onTare: () -> Unit, onNext: (Double) -> Unit, vibrate: Boolean) {"
         errorLine2="    ~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/brew/WeighStep.kt"
+            file="src/main/java/dev/mateux/catucai/ui/brew/WeighStep.kt"
             line="95"
             column="5"/>
     </issue>
@@ -894,7 +894,7 @@
         errorLine1="@Composable"
         errorLine2="^">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/analytics/AnalyticsScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/analytics/AnalyticsScreen.kt"
             line="116"
             column="1"/>
     </issue>
@@ -905,7 +905,7 @@
         errorLine1="@OptIn(ExperimentalLayoutApi::class)"
         errorLine2="^">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/coffees/CoffeeEditorSteps.kt"
+            file="src/main/java/dev/mateux/catucai/ui/coffees/CoffeeEditorSteps.kt"
             line="158"
             column="1"/>
     </issue>
@@ -916,7 +916,7 @@
         errorLine1="@Composable"
         errorLine2="^">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/coffees/CoffeeEditorSteps.kt"
+            file="src/main/java/dev/mateux/catucai/ui/coffees/CoffeeEditorSteps.kt"
             line="186"
             column="1"/>
     </issue>
@@ -927,7 +927,7 @@
         errorLine1="@Composable"
         errorLine2="^">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/coffees/CoffeeEditorSteps.kt"
+            file="src/main/java/dev/mateux/catucai/ui/coffees/CoffeeEditorSteps.kt"
             line="227"
             column="1"/>
     </issue>
@@ -938,7 +938,7 @@
         errorLine1="@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)"
         errorLine2="^">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/coffees/CoffeeEditorSteps.kt"
+            file="src/main/java/dev/mateux/catucai/ui/coffees/CoffeeEditorSteps.kt"
             line="312"
             column="1"/>
     </issue>
@@ -949,7 +949,7 @@
         errorLine1="@OptIn(ExperimentalMaterial3Api::class)"
         errorLine2="^">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/coffees/CoffeeEditorSteps.kt"
+            file="src/main/java/dev/mateux/catucai/ui/coffees/CoffeeEditorSteps.kt"
             line="405"
             column="1"/>
     </issue>
@@ -960,7 +960,7 @@
         errorLine1="@OptIn(ExperimentalLayoutApi::class)"
         errorLine2="^">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/coffees/CoffeeEditorSteps.kt"
+            file="src/main/java/dev/mateux/catucai/ui/coffees/CoffeeEditorSteps.kt"
             line="433"
             column="1"/>
     </issue>
@@ -971,7 +971,7 @@
         errorLine1="@Composable"
         errorLine2="^">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/coffees/CoffeeEditorSteps.kt"
+            file="src/main/java/dev/mateux/catucai/ui/coffees/CoffeeEditorSteps.kt"
             line="501"
             column="1"/>
     </issue>
@@ -982,7 +982,7 @@
         errorLine1="@Composable"
         errorLine2="^">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/onboarding/OnboardingScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/onboarding/OnboardingScreen.kt"
             line="161"
             column="1"/>
     </issue>
@@ -993,7 +993,7 @@
         errorLine1="@Composable"
         errorLine2="^">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/onboarding/OnboardingScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/onboarding/OnboardingScreen.kt"
             line="199"
             column="1"/>
     </issue>
@@ -1004,7 +1004,7 @@
         errorLine1="@Composable"
         errorLine2="^">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/brew/PrepTweaks.kt"
+            file="src/main/java/dev/mateux/catucai/ui/brew/PrepTweaks.kt"
             line="239"
             column="1"/>
     </issue>
@@ -1015,7 +1015,7 @@
         errorLine1="@Composable"
         errorLine2="^">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/recipes/RecipeEditorScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/recipes/RecipeEditorScreen.kt"
             line="204"
             column="1"/>
     </issue>
@@ -1026,7 +1026,7 @@
         errorLine1="@OptIn(ExperimentalMaterial3Api::class)"
         errorLine2="^">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/recipes/RecipeEditorScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/recipes/RecipeEditorScreen.kt"
             line="376"
             column="1"/>
     </issue>
@@ -1037,7 +1037,7 @@
         errorLine1="@Composable"
         errorLine2="^">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/server/ServerSection.kt"
+            file="src/main/java/dev/mateux/catucai/ui/server/ServerSection.kt"
             line="78"
             column="1"/>
     </issue>
@@ -1048,7 +1048,7 @@
         errorLine1="    backActions: MutableMap&lt;Destination, () -> Unit>,"
         errorLine2="                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/App.kt"
+            file="src/main/java/dev/mateux/catucai/ui/App.kt"
             line="375"
             column="18"/>
     </issue>
@@ -1059,7 +1059,7 @@
         errorLine1="    shown: MutableState&lt;Boolean>,"
         errorLine2="           ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/components/ConfirmDialog.kt"
+            file="src/main/java/dev/mateux/catucai/ui/components/ConfirmDialog.kt"
             line="39"
             column="12"/>
     </issue>
@@ -1070,7 +1070,7 @@
         errorLine1="private fun Milestones("
         errorLine2="                      ^">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/brew/BrewGuide.kt"
+            file="src/main/java/dev/mateux/catucai/ui/brew/BrewGuide.kt"
             line="203"
             column="23"/>
     </issue>
@@ -1081,7 +1081,7 @@
         errorLine1="fun StepperRow("
         errorLine2="              ^">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/components/EnergyRows.kt"
+            file="src/main/java/dev/mateux/catucai/ui/components/EnergyRows.kt"
             line="89"
             column="15"/>
     </issue>
@@ -1092,7 +1092,7 @@
         errorLine1="internal fun ModeToggleButton("
         errorLine2="                             ^">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/components/ModeSelector.kt"
+            file="src/main/java/dev/mateux/catucai/ui/components/ModeSelector.kt"
             line="54"
             column="30"/>
     </issue>
@@ -1103,7 +1103,7 @@
         errorLine1="private fun StepSummary("
         errorLine2="                       ^">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/recipes/RecipeEditorScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/recipes/RecipeEditorScreen.kt"
             line="530"
             column="24"/>
     </issue>
@@ -1114,7 +1114,7 @@
         errorLine1="fun Stepper("
         errorLine2="           ^">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/components/Stepper.kt"
+            file="src/main/java/dev/mateux/catucai/ui/components/Stepper.kt"
             line="22"
             column="12"/>
     </issue>
@@ -1125,7 +1125,7 @@
         errorLine1="@Composable"
         errorLine2="~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/components/BrewResult.kt"
+            file="src/main/java/dev/mateux/catucai/ui/components/BrewResult.kt"
             line="92"
             column="1"/>
     </issue>
@@ -1136,7 +1136,7 @@
         errorLine1="@Composable"
         errorLine2="~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/components/BrewResult.kt"
+            file="src/main/java/dev/mateux/catucai/ui/components/BrewResult.kt"
             line="96"
             column="1"/>
     </issue>
@@ -1147,7 +1147,7 @@
         errorLine1="@Composable"
         errorLine2="~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/brews/BrewSuggestionScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/brews/BrewSuggestionScreen.kt"
             line="188"
             column="1"/>
     </issue>
@@ -1158,7 +1158,7 @@
         errorLine1="@Composable"
         errorLine2="~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/brews/BrewsScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/brews/BrewsScreen.kt"
             line="182"
             column="1"/>
     </issue>
@@ -1169,7 +1169,7 @@
         errorLine1="@Composable"
         errorLine2="~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/theme/ChromeExperiment.kt"
+            file="src/main/java/dev/mateux/catucai/ui/theme/ChromeExperiment.kt"
             line="15"
             column="1"/>
     </issue>
@@ -1180,7 +1180,7 @@
         errorLine1="@Composable"
         errorLine2="~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/components/Components.kt"
+            file="src/main/java/dev/mateux/catucai/ui/components/Components.kt"
             line="75"
             column="1"/>
     </issue>
@@ -1191,7 +1191,7 @@
         errorLine1="@Composable"
         errorLine2="~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/brew/DoseSteps.kt"
+            file="src/main/java/dev/mateux/catucai/ui/brew/DoseSteps.kt"
             line="298"
             column="1"/>
     </issue>
@@ -1202,7 +1202,7 @@
         errorLine1="@Composable"
         errorLine2="~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/brew/GuidedStep.kt"
+            file="src/main/java/dev/mateux/catucai/ui/brew/GuidedStep.kt"
             line="132"
             column="1"/>
     </issue>
@@ -1213,7 +1213,7 @@
         errorLine1="@Composable"
         errorLine2="~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/brew/GuidedStep.kt"
+            file="src/main/java/dev/mateux/catucai/ui/brew/GuidedStep.kt"
             line="267"
             column="1"/>
     </issue>
@@ -1224,7 +1224,7 @@
         errorLine1="@Composable"
         errorLine2="~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/brew/GuidedStep.kt"
+            file="src/main/java/dev/mateux/catucai/ui/brew/GuidedStep.kt"
             line="323"
             column="1"/>
     </issue>
@@ -1235,7 +1235,7 @@
         errorLine1="@Composable"
         errorLine2="~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/brew/PreparationStep.kt"
+            file="src/main/java/dev/mateux/catucai/ui/brew/PreparationStep.kt"
             line="177"
             column="1"/>
     </issue>
@@ -1246,7 +1246,7 @@
         errorLine1="private val CellShape: Shape @Composable get() = MaterialTheme.shapes.medium"
         errorLine2="                             ~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/recipes/RecipeEditorScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/recipes/RecipeEditorScreen.kt"
             line="583"
             column="30"/>
     </issue>
@@ -1257,7 +1257,7 @@
         errorLine1="@Composable"
         errorLine2="~~~~~~~~~~~">
         <location
-            file="src/main/java/dev/mateux/caparao/ui/recipes/RecipesScreen.kt"
+            file="src/main/java/dev/mateux/catucai/ui/recipes/RecipesScreen.kt"
             line="150"
             column="1"/>
     </issue>

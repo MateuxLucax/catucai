@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "dev.mateux.caparao.macrobenchmark"
+    namespace = "dev.mateux.catucai.macrobenchmark"
     compileSdk = 37
 
     defaultConfig {

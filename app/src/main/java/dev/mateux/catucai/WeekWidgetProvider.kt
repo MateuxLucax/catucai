@@ -1,0 +1,101 @@
+package dev.mateux.catucai
+
+import android.appwidget.AppWidgetManager
+import android.content.Context
+import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.RectF
+import android.graphics.Typeface
+import androidx.core.graphics.createBitmap
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.StyleSpan
+import android.util.SizeF
+import android.view.View
+import android.widget.RemoteViews
+import dev.mateux.catucai.model.Brew
+import dev.mateux.catucai.ui.MainActivity
+import dev.mateux.catucai.brew.WeekStats
+import dev.mateux.catucai.brew.weekStats
+import kotlinx.coroutines.flow.first
+import java.time.LocalDate
+import java.time.ZoneId
+import java.time.format.TextStyle
+import java.util.Locale
+
+class WeekWidgetProvider : RefreshingWidgetProvider(ACTION_REFRESH) {
+    override fun refresh(context: Context, manager: AppWidgetManager, ids: IntArray) {
+        refreshInBackground(context, TAG, timeoutMs = 2_000) { container ->
+            val brews = container.brews.brews.first()
+            val density = context.resources.displayMetrics.density
+            ids.forEach { id ->
+                val sizes = manager.getAppWidgetOptions(id).getParcelableArrayList<SizeF>(AppWidgetManager.OPTION_APPWIDGET_SIZES).orEmpty().ifEmpty { listOf(SizeF(220f, 110f)) }
+                manager.updateAppWidget(id, RemoteViews(sizes.associateWith { size -> render(context, id, brews, size, density) }))
+            }
+        }
+    }
+
+    internal fun render(source: Context, id: Int, brews: List<Brew>, size: SizeF, density: Float = source.resources.displayMetrics.density, today: LocalDate = LocalDate.now(ZoneId.systemDefault())): RemoteViews {
+        val context = widgetContext(source)
+        val narrow = size.width < 250
+        val views = RemoteViews(context.packageName, if (narrow) R.layout.widget_week_narrow else R.layout.widget_week_tall)
+        val zone = ZoneId.systemDefault()
+        val stats = weekStats(brews, today, zone)
+        val locale = context.resources.configuration.locales[0] ?: Locale.getDefault()
+        val labels = stats.days.map { day -> day.dayOfWeek.getDisplayName(TextStyle.NARROW, locale).uppercase(locale).take(1) }
+        val empty = stats.brews == 0
+        val countView = if (narrow) R.id.week_narrow_count else R.id.week_count
+        val statsView = if (narrow) R.id.week_narrow_stats else R.id.week_stats
+        val chartView = if (narrow) R.id.week_narrow_chart else R.id.week_chart
+        views.setTextViewText(countView, stats.brews.toString())
+        views.setTextViewText(if (narrow) R.id.week_narrow_brew_label else R.id.week_brew_label, context.getString(if (stats.brews == 1) R.string.week_brew_label else R.string.week_brews_label))
+        views.setViewVisibility(statsView, if (narrow || empty) View.GONE else View.VISIBLE)
+        if (!narrow) {
+            views.setViewVisibility(R.id.week_empty_text, if (empty) View.VISIBLE else View.GONE)
+            if (empty) views.setTextViewText(R.id.week_empty_text, context.getString(R.string.week_empty))
+            views.setTextViewText(statsView, if (empty) context.getString(R.string.week_empty) else context.getString(R.string.week_stats, String.format(locale, "%.0f", stats.grams), String.format(locale, "%.1f", stats.liters)))
+        }
+        labels.forEachIndexed { index, label ->
+            val dayId = (if (narrow) R.id.week_narrow_day_0 else R.id.week_day_0) + index
+            val text = if (index == 6) SpannableString(label).apply { setSpan(StyleSpan(Typeface.BOLD), 0, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE) } else label
+            views.setTextViewText(dayId, text)
+            views.setTextColor(dayId, context.getColor(R.color.widget_secondary_text))
+            if (index == 6) views.setTextViewTextSize(dayId, android.util.TypedValue.COMPLEX_UNIT_SP, 12f)
+        }
+        val chartWidth = ((size.width - 32) * density).toInt().coerceAtLeast(1)
+        val chartHeight = ((size.height - if (narrow) 94 else 110) * density).toInt().coerceAtLeast(1)
+        views.setImageViewBitmap(chartView, chart(context, stats, chartWidth, chartHeight, density))
+        views.setColorStateList(countView, "setTextColor", if (empty) R.color.widget_secondary_text else R.color.widget_hero_text)
+        views.setColorStateList(statsView, "setTextColor", R.color.widget_secondary_text)
+        views.setContentDescription(if (narrow) R.id.week_narrow_root else R.id.week_root, context.getString(R.string.week_description, stats.counts.joinToString()))
+        val intent = Intent(context, MainActivity::class.java).setAction("dev.mateux.catucai.shortcut.ANALYTICS")
+        val pending = android.app.PendingIntent.getActivity(context, id, intent, android.app.PendingIntent.FLAG_UPDATE_CURRENT or android.app.PendingIntent.FLAG_IMMUTABLE)
+        views.setOnClickPendingIntent(if (narrow) R.id.week_narrow_root else R.id.week_root, pending)
+        return views
+    }
+
+    private fun chart(context: Context, stats: WeekStats, width: Int, height: Int, density: Float): Bitmap {
+        val bitmap = createBitmap(width, height); val canvas = Canvas(bitmap)
+        val primary = context.getColor(R.color.widget_hero_text)
+        val outline = context.getColor(R.color.widget_outline)
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+        val slot = width / 7f; val max = stats.counts.maxOrNull()?.coerceAtLeast(1) ?: 1
+        stats.counts.forEachIndexed { i, count ->
+            val barWidth = slot * .56f; val left = i * slot + (slot - barWidth) / 2
+            paint.color = if (count == 0) outline else primary
+            paint.alpha = if (i == 6 || count == 0) 255 else 102
+            val barHeight = if (count == 0) 2f * density else (height * .88f * count / max).coerceAtLeast(2f * density)
+            val top = height - barHeight
+            canvas.drawRoundRect(RectF(left, top, left + barWidth, height.toFloat()), 4f * density, 4f * density, paint)
+        }
+        return bitmap
+    }
+
+    companion object {
+        private const val TAG = "WeekWidget"
+        private const val ACTION_REFRESH = "dev.mateux.catucai.widget.WEEK_REFRESH"
+        fun requestRefresh(context: Context) = requestRefresh(context, WeekWidgetProvider::class.java, ACTION_REFRESH)
+    }
+}

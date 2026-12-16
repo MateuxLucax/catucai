@@ -6,7 +6,7 @@ install=false
 if [ "${1:-}" = "--install" ]; then install=true; shift; fi
 export SIGNING_KEYSTORE_PATH="${1:-$HOME/.config/caparao/release.jks}"
 [ -f "$SIGNING_KEYSTORE_PATH" ] || { echo "error: no keystore at $SIGNING_KEYSTORE_PATH (scripts/release-key.sh)" >&2; exit 1; }
-SIGNING_STORE_PASSWORD="$(security find-generic-password -s "${CAPARAO_SIGNING_SERVICE:-caparao-signing}" -a release -w)"
+SIGNING_STORE_PASSWORD="$(security find-generic-password -s "${CATUCAI_SIGNING_SERVICE:-caparao-signing}" -a release -w)"
 export SIGNING_STORE_PASSWORD SIGNING_KEY_PASSWORD="$SIGNING_STORE_PASSWORD" SIGNING_KEY_ALIAS=release
 
 version="$(tr -d '[:space:]' < VERSION)-local"

@@ -12,7 +12,7 @@ checker = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(checker)
 
 IMAGES = '| <img src="https://github.com/user-attachments/assets/a" /> | <img src="https://github.com/user-attachments/assets/b" /> |'
-UI_FILES = ["app/src/main/java/dev/mateux/caparao/ui/home/HomeScreen.kt", "app/src/main/res/layout/widget_week.xml"]
+UI_FILES = ["app/src/main/java/dev/mateux/catucai/ui/home/HomeScreen.kt", "app/src/main/res/layout/widget_week.xml"]
 
 FILLED = """## Objective
 
@@ -87,12 +87,12 @@ class PrTemplateCheckTest(unittest.TestCase):
 
     def test_non_ui_pull_request_keeps_not_applicable(self) -> None:
         body = FILLED.replace(IMAGES, "| N/A | N/A |")
-        self.assertEqual([], checker.check(body, files=["scripts/check.sh", "app/src/main/java/dev/mateux/caparao/data/Db.kt"]))
+        self.assertEqual([], checker.check(body, files=["scripts/check.sh", "app/src/main/java/dev/mateux/catucai/data/Db.kt"]))
 
     def test_ui_paths(self) -> None:
         for name in UI_FILES + ["app/src/main/res/drawable-night/x.xml", "app/src/main/res/values-pt-rBR/strings.xml"]:
             self.assertTrue(checker.touches_ui([name]), name)
-        for name in ("app/src/main/res/values/colors.xml", "app/src/test/java/dev/mateux/caparao/ui/screens/ScreensCaptureTest.kt"):
+        for name in ("app/src/main/res/values/colors.xml", "app/src/test/java/dev/mateux/catucai/ui/screens/ScreensCaptureTest.kt"):
             self.assertFalse(checker.touches_ui([name]), name)
 
     def test_screenshots_need_an_image_or_not_applicable(self) -> None:
@@ -146,7 +146,7 @@ class PrTemplateCheckTest(unittest.TestCase):
     def test_evidence_needs_output_or_a_link(self) -> None:
         block = "```text\ncheck.sh passed in 203s\n```"
         self.assertTrue(any("Evidence" in p for p in checker.check(FILLED.replace(block, "TBD"))))
-        self.assertEqual([], checker.check(FILLED.replace(block, "CI: https://github.com/MateuxLucax/caparao/actions/runs/1")))
+        self.assertEqual([], checker.check(FILLED.replace(block, "CI: https://github.com/MateuxLucax/catucai/actions/runs/1")))
 
     def test_tilde_evidence_block_counts(self) -> None:
         block = "```text\ncheck.sh passed in 203s\n```"

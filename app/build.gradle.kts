@@ -18,7 +18,7 @@ val sentryProjectId = sentryDsn.trimEnd('/').substringAfterLast('/', "").takeIf 
 val keystorePath: String? = System.getenv("SIGNING_KEYSTORE_PATH")
 
 android {
-    namespace = "dev.mateux.caparao"
+    namespace = "dev.mateux.catucai"
     compileSdk {
         version = release(37) {
             minorApiLevel = 2
@@ -26,13 +26,13 @@ android {
     }
 
     defaultConfig {
-        applicationId = "dev.mateux.caparao"
+        applicationId = "dev.mateux.catucai"
         minSdk = 31
         targetSdk = 37
         versionCode = appVersionCode
         versionName = appVersionName
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        manifestPlaceholders["applicationClass"] = ".CaparaoApplication"
+        manifestPlaceholders["applicationClass"] = ".CatucaiApplication"
         manifestPlaceholders["widgetProviderEnabled"] = "true"
         buildConfigField("String", "SENTRY_DSN", "\"$sentryDsn\"")
     }
@@ -51,7 +51,7 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
-            manifestPlaceholders["applicationClass"] = ".DebugCaparaoApplication"
+            manifestPlaceholders["applicationClass"] = ".DebugCatucaiApplication"
         }
         release {
             isMinifyEnabled = true
@@ -64,7 +64,7 @@ android {
             isMinifyEnabled = false
             isShrinkResources = false
             isProfileable = true
-            manifestPlaceholders["applicationClass"] = ".DebugCaparaoApplication"
+            manifestPlaceholders["applicationClass"] = ".DebugCatucaiApplication"
             manifestPlaceholders["widgetProviderEnabled"] = "false"
             signingConfig = signingConfigs.getByName("debug")
         }
@@ -74,7 +74,7 @@ android {
             isShrinkResources = false
             isDebuggable = false
             isProfileable = true
-            manifestPlaceholders["applicationClass"] = ".DebugCaparaoApplication"
+            manifestPlaceholders["applicationClass"] = ".DebugCatucaiApplication"
             manifestPlaceholders["widgetProviderEnabled"] = "false"
             signingConfig = signingConfigs.getByName("debug")
         }
@@ -104,7 +104,7 @@ android {
         unitTests.all {
             it.jvmArgs("--add-exports=java.base/jdk.internal.access=ALL-UNNAMED", "--add-opens=java.base/java.io=ALL-UNNAMED")
             if (!providers.gradleProperty("screens").isPresent) it.filter.excludeTestsMatching("*CaptureTest")
-            it.maxParallelForks = providers.gradleProperty("caparao.testForks").orNull?.toInt() ?: (Runtime.getRuntime().availableProcessors() / 2).coerceIn(1, 4)
+            it.maxParallelForks = providers.gradleProperty("catucai.testForks").orNull?.toInt() ?: (Runtime.getRuntime().availableProcessors() / 2).coerceIn(1, 4)
             providers.gradleProperty("screenTests.slowQueryMs").orNull?.let { delay -> it.systemProperty("screenTests.slowQueryMs", delay) }
         }
     }
@@ -210,6 +210,6 @@ tasks.register<Test>("jvmUnitTest") {
     classpath = unitTests.classpath
     jvmArgs(unitTests.jvmArgs)
     javaLauncher.set(unitTests.javaLauncher)
-    useJUnit { excludeCategories("dev.mateux.caparao.RobolectricTest") }
+    useJUnit { excludeCategories("dev.mateux.catucai.RobolectricTest") }
     maxParallelForks = unitTests.maxParallelForks
 }

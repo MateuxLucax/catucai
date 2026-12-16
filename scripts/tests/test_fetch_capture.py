@@ -23,7 +23,7 @@ capture_spec.loader.exec_module(capture)
 class CaptureConversionTest(unittest.TestCase):
     def records(self):
         return [
-            {"format": "caparao-diagnostic-jsonl", "format_version": 2, "app_version": "test", "phone_model": "synthetic", "android_version": "test", "started_at": "2026-11-01T00:00:00Z"},
+            {"format": "catucai-diagnostic-jsonl", "format_version": 2, "app_version": "test", "phone_model": "synthetic", "android_version": "test", "started_at": "2026-11-01T00:00:00Z"},
             {"seq": 0, "t_ms": 0, "dir": "rx", "hex": "A5 5A", "note": "notification"},
             {"seq": 1, "t_ms": 1, "dir": "rx", "hex": "01 01", "note": "notification"},
             {"seq": 2, "t_ms": 1, "dir": "rx", "hex": "01 01", "note": "notification"},

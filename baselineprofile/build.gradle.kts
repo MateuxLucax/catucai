@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "dev.mateux.caparao.baselineprofile"
+    namespace = "dev.mateux.catucai.baselineprofile"
     compileSdk = 37
 
     defaultConfig {

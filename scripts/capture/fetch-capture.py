@@ -60,7 +60,7 @@ def convert_capture(data):
     records = [json.loads(line) for line in lines]
     header = records[0]
     if (
-        header.get("format") != "caparao-diagnostic-jsonl"
+        header.get("format") != "catucai-diagnostic-jsonl"
         or type(header.get("format_version")) is not int
         or header.get("format_version") != 2
         or any(not isinstance(header.get(key), str) or not header[key] for key in ("app_version", "phone_model", "android_version", "started_at"))

@@ -1,0 +1,148 @@
+package dev.mateux.catucai.ui.brew
+
+import org.junit.experimental.categories.Category
+import dev.mateux.catucai.RobolectricTest
+import androidx.compose.ui.test.assertIsDisplayed
+import dev.mateux.catucai.model.Brew
+import dev.mateux.catucai.ui.format.Format
+import dev.mateux.catucai.R
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.foundation.layout.Column
+import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.onNodeWithTag
+import dev.mateux.catucai.ui.components.BrewHero
+import dev.mateux.catucai.ui.components.BrewTarget
+import dev.mateux.catucai.ui.components.BrewTiles
+import android.content.Context
+import android.provider.Settings
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.hapticfeedback.HapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import dev.mateux.catucai.model.BrewMode
+import dev.mateux.catucai.ui.theme.AppTheme
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+@Category(RobolectricTest::class)
+
+@RunWith(AndroidJUnit4::class)
+class BeansAndDoneTest {
+    @get:Rule
+    val compose = createComposeRule()
+
+    private val context = ApplicationProvider.getApplicationContext<Context>()
+    private val resolver = context.contentResolver
+    private val locale = context.resources.configuration.locales[0]
+    private val haptics = mutableListOf<HapticFeedbackType>()
+    private val haptic = object : HapticFeedback {
+        override fun performHapticFeedback(hapticFeedbackType: HapticFeedbackType) {
+            haptics += hapticFeedbackType
+        }
+    }
+
+    @Before
+    fun animationsOn() {
+        Settings.Global.putFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
+    }
+
+    @After
+    fun restoreScale() {
+        Settings.Global.putFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
+    }
+
+    private fun beansStep(weight: MutableState<Double>, vibrate: Boolean) {
+        compose.setContent {
+            AppTheme {
+                CompositionLocalProvider(LocalHapticFeedback provides haptic) {
+                    WeighStep(
+                        BrewUiState(mode = BrewMode.ESPRESSO, dose = 18.0, connected = true, weightGrams = weight.value),
+                        onTare = {},
+                        onNext = {},
+                        vibrate = vibrate,
+                    )
+                }
+            }
+        }
+    }
+
+    private fun buzzes() = haptics.count { it == HapticFeedbackType.LongPress }
+
+    @Test
+    fun beansBuzzOnceWhenTheDoseIsReachedWithVibrationOn() {
+        val weight = mutableStateOf(0.0)
+        beansStep(weight, vibrate = true)
+        compose.waitForIdle()
+        compose.runOnIdle { weight.value = 18.0 }
+        compose.waitForIdle()
+        assertEquals(1, buzzes())
+    }
+
+    @Test
+    fun beansStaySilentWithVibrationOff() {
+        val weight = mutableStateOf(0.0)
+        beansStep(weight, vibrate = false)
+        compose.waitForIdle()
+        compose.runOnIdle { weight.value = 18.0 }
+        compose.waitForIdle()
+        assertEquals(0, buzzes())
+    }
+
+    @Test
+    fun beansBuzzOnlyOncePerVisitWhenTheWeightCrossesTheDoseAgain() {
+        val weight = mutableStateOf(0.0)
+        beansStep(weight, vibrate = true)
+        compose.waitForIdle()
+        compose.runOnIdle { weight.value = 18.0 }
+        compose.waitForIdle()
+        compose.runOnIdle { weight.value = 17.9 }
+        compose.waitForIdle()
+        compose.runOnIdle { weight.value = 18.0 }
+        compose.waitForIdle()
+        assertEquals(1, buzzes())
+    }
+
+    @Test
+    fun aBeansStepOpenedAtTheDoseStaysQuiet() {
+        val weight = mutableStateOf(18.0)
+        beansStep(weight, vibrate = true)
+        compose.waitForIdle()
+        compose.runOnIdle { weight.value = 17.9 }
+        compose.waitForIdle()
+        compose.runOnIdle { weight.value = 18.0 }
+        compose.waitForIdle()
+        assertEquals(0, buzzes())
+    }
+
+    private fun espressoBrew(yieldGrams: Double) = Brew(
+        id = "done-brew",
+        mode = BrewMode.ESPRESSO,
+        startedAt = 0L,
+        durationMs = 27_350L,
+        doseGrams = 18.0,
+        yieldGrams = yieldGrams,
+        timeToFirstDropMs = 6_420L,
+        flowAvgGramsPerSecond = 1.3,
+        flowPeakGramsPerSecond = 2.1,
+        interrupted = false,
+    )
+
+    @Test
+    fun theSavedBrewShowsItsYieldRatioDoseAndTime() {
+        val brew = espressoBrew(yieldGrams = 36.35)
+        compose.setContent { AppTheme { Column { BrewHero(brew, BrewTarget()); BrewTiles(brew, BrewTarget()) } } }
+        compose.onNodeWithTag("brew-yield").assertTextContains(Format.grams(36.35, locale), substring = true)
+        compose.onNodeWithText(context.getString(R.string.ratio_value, Format.ratio(brew.ratio, locale))).assertIsDisplayed()
+        compose.onNodeWithText("${Format.grams(18.0, locale)} ${context.getString(R.string.unit_grams)}").assertIsDisplayed()
+        compose.onNodeWithText(Format.timer(27)).assertIsDisplayed()
+    }
+}

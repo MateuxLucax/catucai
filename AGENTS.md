@@ -1,4 +1,4 @@
-# Caparaó
+# Catucaí
 
 This file records project rules that should survive code and workflow changes. Use the [README](README.md) for what the app
 does; use scripts and code for development, release and implementation details; use GitHub Issues for

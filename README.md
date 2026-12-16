@@ -1,4 +1,4 @@
-<h1 align="center">Caparaó</h1>
+<h1 align="center">Catucaí</h1>
 
 <p align="center">
   <img src="https://img.shields.io/badge/kotlin-%237F52FF.svg?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin">
@@ -8,7 +8,7 @@
 
 <p align="center"><b>Brew better coffee with the scale you already have.</b></p>
 
-Caparaó turns the [Timemore Dot](https://www.timemore.com) into a brewing guide. It walks you through espresso, filter
+Catucaí turns the [Timemore Dot](https://www.timemore.com) into a brewing guide. It walks you through espresso, filter
 and French press by weight and time, remembers what each coffee needs, and tells you what to change after you taste
 the cup. No account and no ads; your brews stay on your phone unless you connect your own server.
 
@@ -19,7 +19,7 @@ the cup. No account and no ads; your brews stay on your phone unless you connect
 
 ## Dial in every coffee
 
-A new bag rarely brews like the last one. Caparaó keeps the grind, water temperature and dose that work for each
+A new bag rarely brews like the last one. Catucaí keeps the grind, water temperature and dose that work for each
 coffee in each recipe, and moves them one step at a time from what you tasted.
 
 <table>
@@ -96,7 +96,7 @@ The connection screen has **Copy debug log** for bug reports; it never contains 
 
 ```mermaid
 flowchart LR
-    dot["Timemore Dot<br/>BLE"] -->|"weight, flow, timer"| app["Caparaó<br/>phone app"]
+    dot["Timemore Dot<br/>BLE"] -->|"weight, flow, timer"| app["Catucaí<br/>phone app"]
     app -->|"tare, timer, battery"| dot
     app <-->|"Data Layer"| watch["Wear OS<br/>companion"]
     app --> room[("Room<br/>brews, curves, recipes")]
@@ -129,10 +129,10 @@ flowchart LR
   `CI screens: <link>`, or attaches screenshots marked pt-BR and dark.
   `-PscreenTests.slowQueryMs=30` reruns the screen tests against a slow database.
 
-Decisions and pending work live in the [issues](https://github.com/MateuxLucax/caparao/issues). New issues start
+Decisions and pending work live in the [issues](https://github.com/MateuxLucax/catucai/issues). New issues start
 from a template with testable acceptance checkboxes. Pull requests over 400 production lines fail the size check
 unless labeled `large-ok`, and a weekly workflow publishes delivery metrics in the pinned
-[Delivery metrics](https://github.com/MateuxLucax/caparao/issues/734) issue. Closed issues must carry
+[Delivery metrics](https://github.com/MateuxLucax/catucai/issues/734) issue. Closed issues must carry
 acceptance checkboxes, and Dependabot pull requests get their dependency verification entries added when every new
 signature comes from a key already trusted.
 

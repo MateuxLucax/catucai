@@ -1,0 +1,53 @@
+package dev.mateux.catucai.wear
+
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.content.Intent
+import android.os.VibrationEffect
+import android.os.Vibrator
+import androidx.core.app.NotificationCompat
+import com.google.android.gms.wearable.MessageEvent
+import com.google.android.gms.wearable.WearableListenerService
+import dev.mateux.catucai.watch.WatchAlert
+import dev.mateux.catucai.watch.WatchPaths
+
+internal data class HeadsUp(val title: Int, val text: Int)
+
+internal fun headsUpFor(alert: WatchAlert): HeadsUp? = when (alert) {
+    WatchAlert.ALL_DONE -> HeadsUp(R.string.finish_filter_title, R.string.finish_filter_text)
+    WatchAlert.FRENCH_PRESS_DEADLINE -> HeadsUp(R.string.finish_press_title, R.string.finish_press_text)
+    else -> null
+}
+
+class AlertListenerService : WearableListenerService() {
+    override fun onMessageReceived(event: MessageEvent) {
+        if (event.path != WatchPaths.ALERT) return
+        val alert = WatchAlert.decode(event.data) ?: return
+        val vibrator = getSystemService(Vibrator::class.java) ?: return
+        vibrator.vibrate(VibrationEffect.createWaveform(alert.pattern, -1))
+        headsUpFor(alert)?.let(::notifyFinish)
+    }
+
+    private fun notifyFinish(heads: HeadsUp) {
+        val manager = getSystemService(NotificationManager::class.java)
+        manager.createNotificationChannel(NotificationChannel(CHANNEL, getString(R.string.finish_channel), NotificationManager.IMPORTANCE_HIGH))
+        val open = PendingIntent.getActivity(this, 0, Intent(this, WatchActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
+        val notification = NotificationCompat.Builder(this, CHANNEL)
+            .setSmallIcon(R.drawable.ic_launcher_monochrome)
+            .setContentTitle(getString(heads.title))
+            .setContentText(getString(heads.text))
+            .setContentIntent(open)
+            .setAutoCancel(true)
+            .setTimeoutAfter(TIMEOUT_MS)
+            .setCategory(NotificationCompat.CATEGORY_ALARM)
+            .build()
+        runCatching { manager.notify(NOTIFICATION_ID, notification) }
+    }
+
+    private companion object {
+        const val CHANNEL = "finish"
+        const val NOTIFICATION_ID = 2
+        const val TIMEOUT_MS = 60_000L
+    }
+}

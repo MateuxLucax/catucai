@@ -29,7 +29,7 @@ NOW = datetime(2026, 12, 10, 12, 0, tzinfo=timezone.utc)
 class PrLinesTest(unittest.TestCase):
     def test_counts_production_code_scripts_gradle_and_workflows(self):
         for path in (
-            "app/src/main/java/dev/mateux/caparao/ui/A.kt",
+            "app/src/main/java/dev/mateux/catucai/ui/A.kt",
             "wear/src/debug/res/values/x.xml",
             "scripts/check.sh",
             "app/build.gradle.kts",
@@ -57,10 +57,10 @@ class PrLinesTest(unittest.TestCase):
 
     def test_layer_lines_group_app_layers_and_the_watch(self):
         files = [
-            {"path": "app/src/main/java/dev/mateux/caparao/brew/A.kt", "additions": 4, "deletions": 1},
-            {"path": "app/src/main/java/dev/mateux/caparao/ui/B.kt", "additions": 2, "deletions": 0},
+            {"path": "app/src/main/java/dev/mateux/catucai/brew/A.kt", "additions": 4, "deletions": 1},
+            {"path": "app/src/main/java/dev/mateux/catucai/ui/B.kt", "additions": 2, "deletions": 0},
             {"path": "wear/src/main/java/C.kt", "additions": 1, "deletions": 0},
-            {"path": "app/src/main/java/dev/mateux/caparao/MainActivity.kt", "additions": 9, "deletions": 0},
+            {"path": "app/src/main/java/dev/mateux/catucai/MainActivity.kt", "additions": 9, "deletions": 0},
         ]
         self.assertEqual(pr_lines.layer_lines(files), {"brew": 5, "ui": 2, "watch": 1})
 

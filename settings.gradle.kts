@@ -40,7 +40,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "caparao"
+rootProject.name = "catucai"
 include(":app")
 include(":model")
 include(":brew")

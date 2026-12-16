@@ -152,7 +152,7 @@ class SessionLogTest(unittest.TestCase):
         header, records = read_records(log.path)
 
         self.assertEqual({"format", "format_version", "app_version", "phone_model", "android_version", "started_at"}, set(header))
-        self.assertEqual("caparao-diagnostic-jsonl", header["format"])
+        self.assertEqual("catucai-diagnostic-jsonl", header["format"])
         self.assertEqual(2, header["format_version"])
         self.assertEqual("2026-11-02T12:34:56Z", header["started_at"])
         self.assertEqual("capture-session.py", header["app_version"])

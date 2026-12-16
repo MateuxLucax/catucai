@@ -15,7 +15,7 @@ SPEC = importlib.util.spec_from_file_location("pr_size_check", REPO_ROOT / "scri
 checker = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(checker)
 
-CODE = "app/src/main/java/dev/mateux/caparao/brew/StepTracker.kt"
+CODE = "app/src/main/java/dev/mateux/catucai/brew/StepTracker.kt"
 
 
 def lines(count: int, path: str = CODE) -> dict:
@@ -34,8 +34,8 @@ class PrSizeCheckTest(unittest.TestCase):
 
     def test_tests_schemas_generated_translations_docs_and_assets_do_not_count(self):
         files = [
-            lines(1000, "app/src/test/java/dev/mateux/caparao/brew/StepTrackerTest.kt"),
-            lines(1000, "app/schemas/dev.mateux.caparao.data.local.BrewDatabase/10.json"),
+            lines(1000, "app/src/test/java/dev/mateux/catucai/brew/StepTrackerTest.kt"),
+            lines(1000, "app/schemas/dev.mateux.catucai.data.local.BrewDatabase/10.json"),
             lines(1000, "app/src/release/generated/baselineProfiles/baseline-prof.txt"),
             lines(1000, "app/src/main/res/values-pt-rBR/strings.xml"),
             lines(1000, "README.md"),
@@ -70,7 +70,7 @@ class PrSizeCheckTest(unittest.TestCase):
         self.assertNotIn("layers (", report)
 
     def test_several_layers_warn_in_layer_order_without_failing(self):
-        files = [lines(10, "app/src/main/java/dev/mateux/caparao/ui/Home.kt"), lines(20), lines(5, "wear/src/main/java/W.kt")]
+        files = [lines(10, "app/src/main/java/dev/mateux/catucai/ui/Home.kt"), lines(20), lines(5, "wear/src/main/java/W.kt")]
         report = checker.summary(files, ["ok"])
         self.assertIn("warning: this PR touches 3 layers (brew, ui, watch)", report)
         self.assertLess(report.index("| brew |"), report.index("| ui |"))
@@ -93,7 +93,7 @@ class PrSizeCheckTest(unittest.TestCase):
             out = io.StringIO()
             with patch.dict(os.environ, {"PR_LABELS": "[]", "GITHUB_STEP_SUMMARY": str(summary)}), redirect_stdout(out):
                 self.assertEqual(checker.main([str(files)]), 1)
-            self.assertIn("| `app/src/main/java/dev/mateux/caparao/brew/StepTracker.kt` | 401 |", summary.read_text())
+            self.assertIn("| `app/src/main/java/dev/mateux/catucai/brew/StepTracker.kt` | 401 |", summary.read_text())
 
 
 if __name__ == "__main__":

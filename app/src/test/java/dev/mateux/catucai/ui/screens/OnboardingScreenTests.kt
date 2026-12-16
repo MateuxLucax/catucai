@@ -1,0 +1,70 @@
+package dev.mateux.catucai.ui.screens
+import org.junit.experimental.categories.Category
+import dev.mateux.catucai.RobolectricTest
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.performClick
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import dev.mateux.catucai.R
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performScrollTo
+import dev.mateux.catucai.ui.Tab
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+@OptIn(ExperimentalTestApi::class)
+@Category(RobolectricTest::class)
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+abstract class ScreenOnboardingTests(lang: String, theme: String) : ScreenTestSupport(lang, theme) {
+    @Test
+    fun onboardingAndEveryTab() {
+        open("press-ramp", 38_300, onboardingDone = false)
+        waitFor(R.string.welcome_title)
+        compose.waitForIdle()
+        click(R.string.get_started)
+        compose.waitForIdle()
+        click(R.string.skip)
+        compose.waitUntilAtLeastOneExists(hasText(text(R.string.scale_connected)), 5_000)
+        compose.waitForIdle()
+        click(R.string.next)
+        compose.waitForIdle()
+        click(R.string.skip)
+        Tab.entries.forEach { tab ->
+            click(tab.label)
+            compose.waitForIdle()
+        }
+        click(R.string.tab_home)
+        compose.waitUntilAtLeastOneExists(hasContentDescription(text(R.string.tare)), 5_000)
+        compose.onNodeWithContentDescription(text(R.string.tare)).assertIsDisplayed()
+        click(R.string.tab_recipes)
+        compose.waitUntilAtLeastOneExists(hasText("V60"), 5_000)
+        compose.onAllNodesWithText("V60").onFirst().assertIsDisplayed()
+        click(R.string.tab_brews)
+        compose.waitUntilAtLeastOneExists(hasText(text(R.string.brews_empty_title)), 5_000)
+        compose.onNodeWithText(text(R.string.brews_empty_title)).assertIsDisplayed()
+        click(R.string.tab_settings)
+        compose.waitUntilAtLeastOneExists(hasText(text(R.string.section_diagnostics)), 5_000)
+        compose.onNodeWithText(text(R.string.section_diagnostics)).performScrollTo().assertIsDisplayed()
+        tapBack()
+        click(R.string.tab_recipes)
+        compose.onAllNodesWithText("V60").onFirst().performClick()
+        compose.waitUntilAtLeastOneExists(hasTestTag("recipe-editor"), 5_000)
+        compose.waitForIdle()
+    }
+
+}
+
+@Config(qualifiers = "en-w411dp-h891dp-notnight-xxhdpi")
+class OnboardingEnLightTest : ScreenOnboardingTests("en", "light")
+
